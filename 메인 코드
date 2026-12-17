@@ -93,4 +93,4 @@ on('go',deal);on('fl',flip);on('ca',()=>act('call'));on('di',()=>act('fold'));
 on('ra',()=>{const v=Math.floor(+$('am').value),m=+$('am').max;if(v>0)act('call',Math.min(v,m))})}
 
 (async()=>{db=window.claude?await claude.use('db'):null;db?lobby():app.textContent='여기서는 온라인 연결을 쓸 수 없어요. Claude에 로그인한 상태로 게시된 링크를 열어주세요.'})();
-</script>
+</script>#아아

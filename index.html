@@ -118,6 +118,11 @@
     .ai-progress-bar { animation: aiCountdown var(--ai-dur, 1.5s) linear forwards; }
     .ai-btn-picked { transform: scale(0.96) !important; box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.92) !important; filter: brightness(1.1); }
 
+    /* Probabilistic Job Interview / Promotion Gauge */
+    .chance-gauge-track { position: relative; height: 22px; border-radius: 999px; overflow: hidden; background: linear-gradient(90deg, #fda4af, #f43f5e); border: 2px solid #fff; box-shadow: inset 0 2px 4px rgba(15,23,42,0.18); }
+    .chance-gauge-pass { position: absolute; top: 0; left: 0; bottom: 0; background: linear-gradient(90deg, #34d399, #10b981); }
+    .chance-gauge-needle { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; border-radius: 999px; background: #1e293b; border: 2px solid #fff; box-shadow: 0 0 8px rgba(0,0,0,0.45); z-index: 5; }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -632,6 +637,7 @@
       { id: 'c710', name: '질주 7~10', min: 7, max: 10, icon: '🚀', color: 'bg-rose-100 border-rose-400 text-rose-800' }
     ];
     const RANK_NAMES = ['견습', '일반', '숙련', '수석', '레전드'];
+    const PART_TIME_JOB = { id: 'parttime', name: '알바생 / 단기 크루', icon: '🧾', base: 200, req: { intel: 0, health: 0, sense: 0 }, promo: { intel: 1, health: 1, sense: 1 }, guaranteed: true };
     const JOBS = [
       { id: 'developer', name: '게임 개발자', icon: '💻', base: 420, req: { intel: 6, health: 2, sense: 4 }, promo: { intel: 3, health: 1, sense: 2 } },
       { id: 'doctor', name: '소아과 의사', icon: '🩺', base: 560, req: { intel: 8, health: 4, sense: 3 }, promo: { intel: 4, health: 2, sense: 1 } },
@@ -646,6 +652,38 @@
       { id: 'musician', name: '뮤지션', icon: '🎸', base: 370, req: { intel: 2, health: 3, sense: 7 }, promo: { intel: 1, health: 2, sense: 4 } },
       { id: 'architect', name: '건축가', icon: '📐', base: 470, req: { intel: 6, health: 3, sense: 6 }, promo: { intel: 3, health: 1, sense: 3 } }
     ];
+    const ALL_JOBS = [...JOBS, PART_TIME_JOB];
+    const findJob = id => ALL_JOBS.find(j => j.id === id) || null;
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    function calcJobChance(p, job) {
+      if (!job || job.guaranteed) return 100;
+      const reqs = ['intel', 'health', 'sense'].filter(k => (job.req[k] || 0) > 0);
+      if (reqs.length === 0) return 100;
+      const avgRatio = reqs.reduce((sum, k) => sum + clamp((p.stats[k] || 0) / job.req[k], 0, 1.35), 0) / reqs.length;
+      let base = avgRatio >= 1.0 ? Math.min(100, 92 + (avgRatio - 1.0) * 23) : 12 + Math.pow(avgRatio, 1.35) * 78;
+      const luckBonus = clamp(((p.luck || 50) - 50) * 0.14, -6, 8);
+      return Math.round(clamp(base + luckBonus, 12, 100));
+    }
+
+    function calcPromoChance(p, job) {
+      if (!job || p.jobRank >= 5) return 0;
+      const reqs = ['intel', 'health', 'sense'].map(k => ({ k, req: Math.max(1, (job.promo[k] || 1) * p.jobRank) }));
+      const avgRatio = reqs.reduce((sum, r) => sum + clamp((p.stats[r.k] || 0) / r.req, 0, 1.35), 0) / reqs.length;
+      let base = avgRatio >= 1.0 ? Math.min(100, 90 + (avgRatio - 1.0) * 28) : 12 + Math.pow(avgRatio, 1.35) * 76;
+      const luckBonus = clamp(((p.luck || 50) - 50) * 0.14, -6, 8);
+      return Math.round(clamp(base + luckBonus, 12, 100));
+    }
+
+    function getChanceBadgeClass(pct) {
+      if (pct >= 80) return 'bg-emerald-100 text-emerald-700 border-emerald-300';
+      if (pct >= 45) return 'bg-amber-100 text-amber-800 border-amber-300';
+      return 'bg-rose-100 text-rose-700 border-rose-300';
+    }
+    function getBestReqStatKey(job) {
+      if (!job?.req) return 'intel';
+      return ['intel', 'health', 'sense'].sort((a, b) => (job.req[b] || 0) - (job.req[a] || 0))[0];
+    }
     const PARTNERS = [
       { id: 'f1', gender: 'female', name: '하린', role: '바리스타', tier: 1, salary: 160, emoji: '👩' },
       { id: 'f2', gender: 'female', name: '서윤', role: '플로리스트', tier: 1, salary: 180, emoji: '👱‍♀️' },
@@ -1392,7 +1430,7 @@
     }
 
     function calcFamilySalary(p) {
-      const job = JOBS.find(j => j.id === p.jobId);
+      const job = findJob(p.jobId);
       const mySal = job ? Math.round(job.base * (1 + (p.jobRank - 1) * 0.28)) : 120;
       const spouseSal = p.spouse ? (PARTNERS.find(x => x.id === p.spouse.partnerId)?.salary || 180) : 0;
       const childSal = p.child?.stage === 'adult' ? p.child.salary : 0;
@@ -1402,14 +1440,23 @@
       const sal = calcFamilySalary(p); p.assets += sal.total;
       broadcastFX('sound', { sound: 'coin' }); spawnFloatText(`+${fmtMan(sal.total)}`, '#10b981');
       if (!passThrough) {
-        let promo = '';
-        if (p.jobId && p.jobRank < 5) {
-          const j = JOBS.find(x => x.id === p.jobId);
-          const ri = j.promo.intel * p.jobRank, rh = j.promo.health * p.jobRank, rs = j.promo.sense * p.jobRank;
-          if (p.stats.intel >= ri && p.stats.health >= rh && p.stats.sense >= rs) { p.jobRank++; promo = `\n🎉 ${RANK_NAMES[p.jobRank-1]} 승진 성공!`; }
-          else promo = `\n승진 보류 (필요: 지${ri}/체${rh}/센${rs})`;
+        const job = findJob(p.jobId);
+        if (job && p.jobRank < 5) {
+          const chance = calcPromoChance(p, job);
+          const ri = Math.max(1, job.promo.intel * p.jobRank), rh = Math.max(1, job.promo.health * p.jobRank), rs = Math.max(1, job.promo.sense * p.jobRank);
+          state.activeEvent = {
+            id: 'ev-' + Date.now(), playerId: p.id, kind: 'promo_check', rarity: 'legend', icon: '💰', stamp: '월급날!',
+            badge: '급여 & 승진 심사', title: `월급 ${fmtMan(sal.total)} 입금!`,
+            desc: `본인 ${sal.mySal}만 + 배우자 ${sal.spouseSal}만 + 어른자녀 ${sal.childSal}만\n현재 ${job.name} (${RANK_NAMES[p.jobRank - 1]}) → ${RANK_NAMES[p.jobRank]} 승진 심사!\n권장: 지${ri} 체${rh} 센${rs} · 현재: 지${p.stats.intel} 체${p.stats.health} 센${p.stats.sense}`,
+            jobId: job.id, chance,
+            choices: [
+              { id: 'promo-try', label: `📈 승진 심사 도전! (확률 ${chance}%)`, jobId: job.id, chance },
+              { id: 'ok', label: '이번엔 월급만 받고 넘기기' }
+            ]
+          };
+          return;
         }
-        state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'legend', icon: '💰', stamp: '월급날!', badge: '급여 명세서', title: `총 ${fmtMan(sal.total)} 입금!`, desc: `본인 ${sal.mySal}만 + 배우자 ${sal.spouseSal}만 + 어른자녀 ${sal.childSal}만${promo}`, choices: [{ id: 'ok', label: '확인' }] };
+        state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'legend', icon: '💰', stamp: '월급날!', badge: '급여 명세서', title: `총 ${fmtMan(sal.total)} 입금!`, desc: `본인 ${sal.mySal}만 + 배우자 ${sal.spouseSal}만 + 어른자녀 ${sal.childSal}만`, choices: [{ id: 'ok', label: '확인' }] };
       }
     }
 
@@ -1430,13 +1477,22 @@
         p.talent = pick.k; p.stats[pick.k] += 3; broadcastFX('sound', { sound: 'fanfare' });
         state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'legend', icon: pick.i, stamp: '재능 각성!', badge: '유아기 이벤트', title: `${pick.n} 재능 획득!`, desc: `앞으로 ${pick.n} 능력치가 1.6배 빠르게 성장합니다! (${pick.n} +3)`, choices: [{ id: 'ok', label: '좋아요!' }] };
       } else if (node.type === 'job') {
+        const bestGuaranteed = [...ALL_JOBS].sort((a, b) => calcJobChance(p, b) - calcJobChance(p, a) || b.base - a.base)[0];
         state.activeEvent = {
-          id: 'ev-' + Date.now(), playerId: p.id, kind: 'job_pick', rarity: 'rare', icon: '💼', badge: '성년기 직업 선택', title: '직업을 선택하세요!',
-          desc: '최소 능력치가 만족된 직업만 선택할 수 있습니다.',
-          choices: JOBS.map(j => {
-            const ok = p.stats.intel >= j.req.intel && p.stats.health >= j.req.health && p.stats.sense >= j.req.sense;
-            return { id: 'job-' + j.id, jobId: j.id, disabled: !ok, label: `${j.icon} ${j.name} (${j.base}만) ${ok ? '✅' : '🔒'}`, sub: `최소: 지${j.req.intel} 체${j.req.health} 센${j.req.sense}` };
-          })
+          id: 'ev-' + Date.now(), playerId: p.id, kind: 'job_pick', rarity: 'rare', icon: '💼', badge: '성년기 직업 선택 (전부 도전 가능!)',
+          title: '원하는 직업을 선택하세요!',
+          desc: '능력치가 낮아도 최소 12% 확률로 도전할 수 있어요! 높을수록 합격 확률이 올라갑니다.',
+          bestJobId: bestGuaranteed.id,
+          choices: ALL_JOBS.map(j => {
+            const pct = calcJobChance(p, j);
+            return {
+              id: 'job-' + j.id, jobId: j.id, pct, disabled: false, guaranteed: Boolean(j.guaranteed),
+              label: `${j.icon} ${j.name} (${j.base}만)`,
+              sub: j.guaranteed ? '기본 프리패스 · 무조건 100% 합격!' : `권장 지${j.req.intel}/체${j.req.health}/센${j.req.sense}`
+            };
+          }).concat([
+            { id: 'job-safe-guaranteed', jobId: PART_TIME_JOB.id, pct: 100, disabled: false, guaranteed: true, label: '✅ 아무 확정 직업 바로 취업 (100% 보장)', sub: '알바생/단기 크루로 즉시 확정 취업 후 진행' }
+          ])
         };
       } else if (node.type === 'payday') {
         grantPayday(p, false);
@@ -1492,7 +1548,25 @@
       if (ev.kind === 'treasure_game') return { id: 'ai-treasure' };
       const valid = (ev.choices || []).filter(c => !c.disabled);
       if (valid.length === 0) return { id: 'ok' };
-      if (ev.kind === 'job_pick') return valid.sort((a, b) => (JOBS.find(j => j.id === b.jobId)?.base || 0) - (JOBS.find(j => j.id === a.jobId)?.base || 0))[0];
+      if (ev.kind === 'job_pick') {
+        const trait = ep?.aiTrait?.id || 'investor';
+        const jobChoices = valid.filter(c => c.jobId && c.id !== 'job-safe-guaranteed');
+        return jobChoices.sort((a, b) => {
+          const ja = findJob(a.jobId), jb = findJob(b.jobId);
+          const pa = (a.pct ?? 100) / 100, pb = (b.pct ?? 100) / 100;
+          const score = (j, pct) => {
+            const evVal = j.base * pct;
+            if (trait === 'adventurer' || trait === 'gambler') return j.base * (0.45 + pct * 0.55);
+            if (trait === 'scholar') return evVal + (j.req.intel || 0) * 18;
+            if (trait === 'romantic') return evVal + (j.req.sense || 0) * 18;
+            return evVal + (pct >= 0.8 ? 140 : 0);
+          };
+          return score(jb, pb) - score(ja, pa);
+        })[0] || valid[0];
+      }
+      if (ev.kind === 'promo_check') {
+        return valid.find(c => c.id === 'promo-try') || valid[0];
+      }
       if (ev.kind === 'branch' && valid.length >= 2) return (ep?.aiTrait?.preferBranch === 'love') ? valid[0] : valid[1];
       if (ev.kind === 'love_confess') {
         const confess = valid.find(c => c.id === 'confess');
@@ -1556,18 +1630,79 @@
           if (canAct) sendToHost({ type: 'TREASURE_PICK' });
           else if (isAIEvent) resolveEventOnce(ev.id, { id: 'ai-treasure' });
         });
+      } else if (ev.kind === 'chance_gauge') {
+        mg.classList.remove('hidden');
+        mg.innerHTML = `
+          <div class="p-3 rounded-2xl bg-slate-50 border-2 border-slate-200">
+            <div class="flex justify-between text-[11px] font-black mb-1.5">
+              <span class="text-emerald-600">성공 구간 (${ev.chance}%)</span>
+              <span class="text-rose-500">탈락 구간 (${100 - ev.chance}%)</span>
+            </div>
+            <div class="chance-gauge-track">
+              <div class="chance-gauge-pass" style="width:${ev.chance}%"></div>
+              <div id="chance-needle" class="chance-gauge-needle" style="left:5%"></div>
+            </div>
+            <div id="chance-status-text" class="text-center text-xs font-black text-slate-600 mt-2">🎲 판정 게이지 회전 중...</div>
+          </div>`;
+        const needle = $('chance-needle');
+        if (needle) {
+          const targetPct = clamp(ev.rollValue, 2, 98);
+          const dur = isAIEvent && aiSpeedMult === 2 ? 480 : 1150;
+          setTimeout(() => {
+            needle.style.transition = `left ${dur}ms cubic-bezier(0.18, 0.88, 0.25, 1)`;
+            needle.style.left = `${targetPct}%`;
+          }, 40);
+        }
       } else { mg.classList.add('hidden'); mg.innerHTML = ''; }
 
       const cb = $('event-choices'); cb.innerHTML = '';
-      (ev.choices || []).forEach(c => {
-        const b = document.createElement('button'); b.type = 'button'; b.dataset.choiceId = c.id;
-        b.className = `btn-toy w-full px-4 py-2.5 text-sm flex-col gap-0.5 ${c.id==='skip'||c.id==='wait'?'btn-white':(c.id==='confess'?'btn-pink':'btn-sky')}`;
-        b.disabled = c.disabled || (!canAct && !isAIEvent);
-        b.innerHTML = `<span>${c.label}</span>${c.sub ? `<span class="text-[11px] opacity-90 font-bold">${c.sub}</span>` : ''}`;
-        b.onclick = () => isAIEvent ? resolveEventOnce(ev.id, c) : sendToHost({ type: 'CHOICE', choice: c });
-        cb.appendChild(b);
-      });
+      if (ev.kind === 'job_pick' && p) {
+        cb.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2 relative z-10';
+        (ev.choices || []).forEach(c => {
+          const b = document.createElement('button'); b.type = 'button'; b.dataset.choiceId = c.id;
+          const isSafe = c.id === 'job-safe-guaranteed';
+          if (isSafe) {
+            b.className = 'sm:col-span-2 btn-toy btn-mint w-full px-4 py-2.5 text-sm flex-col gap-0.5 mt-1';
+            b.innerHTML = `<span>${c.label}</span><span class="text-[11px] opacity-90 font-bold">${c.sub}</span>`;
+          } else {
+            const j = findJob(c.jobId), pct = c.pct ?? calcJobChance(p, j);
+            const statBar = j && !j.guaranteed ? ['intel','health','sense'].map(k => {
+              const nm = { intel: '지', health: '체', sense: '센' }[k], curV = p.stats[k] || 0, reqV = j.req[k] || 0;
+              const ok = curV >= reqV;
+              return `<span class="px-1.5 py-0.5 rounded text-[10px] font-black ${ok?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-700'}">${nm}${curV}/${reqV}</span>`;
+            }).join(' ') : `<span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-700">조건 없음</span>`;
+            b.className = 'btn-toy btn-white w-full p-2.5 text-left flex-col items-stretch gap-1 border-2 border-sky-200 hover:border-sky-400';
+            b.innerHTML = `
+              <div class="flex items-center justify-between gap-1 w-full">
+                <span class="text-xs font-black text-slate-800 truncate">${c.label}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black border shrink-0 ${getChanceBadgeClass(pct)}">합격 ${pct}%</span>
+              </div>
+              <div class="flex items-center gap-1 flex-wrap">${statBar}</div>`;
+          }
+          b.disabled = !canAct && !isAIEvent;
+          b.onclick = () => isAIEvent ? resolveEventOnce(ev.id, c) : sendToHost({ type: 'CHOICE', choice: c });
+          cb.appendChild(b);
+        });
+      } else {
+        cb.className = 'flex flex-col gap-2 relative z-10';
+        (ev.choices || []).forEach(c => {
+          const b = document.createElement('button'); b.type = 'button'; b.dataset.choiceId = c.id;
+          b.className = `btn-toy w-full px-4 py-2.5 text-sm flex-col gap-0.5 ${c.id==='skip'||c.id==='wait'?'btn-white':(c.id==='confess'?'btn-pink':(c.id==='promo-try'?'btn-lemon':'btn-sky'))}`;
+          b.disabled = !canAct && !isAIEvent;
+          b.innerHTML = `<span>${c.label}</span>${c.sub ? `<span class="text-[11px] opacity-90 font-bold">${c.sub}</span>` : ''}`;
+          b.onclick = () => isAIEvent ? resolveEventOnce(ev.id, c) : sendToHost({ type: 'CHOICE', choice: c });
+          cb.appendChild(b);
+        });
+      }
       $('event-modal').classList.remove('hidden');
+    }
+
+    async function runChanceAnimation(p, title, badge, chance, rollValue, onDone) {
+      const waitMs = (p.isAI && aiSpeedMult === 2) ? 620 : 1320;
+      state.activeEvent = { id: 'ev-gauge-' + Date.now(), playerId: p.id, kind: 'chance_gauge', rarity: 'rare', icon: '🎲', badge, title, desc: '바늘이 초록색 구간에 멈추면 성공!', chance, rollValue, choices: [] };
+      broadcastState();
+      await new Promise(r => setTimeout(r, waitMs));
+      await onDone();
     }
 
     async function resolveChoice(c) {
@@ -1580,7 +1715,78 @@
         if (rem > 0) await movePlayerSteps(p, rem); else await triggerTileEvent(p, board.nodeMap[p.pos]);
         return;
       }
-      if (ev.kind === 'job_pick' && c.jobId) { p.jobId = c.jobId; p.jobRank = 1; broadcastFX('sound', { sound: 'fanfare' }); }
+      if (ev.kind === 'job_pick' && c.jobId) {
+        const job = findJob(c.jobId);
+        if (!job) { state.activeEvent = null; broadcastModalClose(); await advanceTurn(); return; }
+        const pct = job.guaranteed ? 100 : calcJobChance(p, job);
+        if (pct >= 100) {
+          p.jobId = job.id; p.jobRank = 1;
+          broadcastFX('sound', { sound: 'fanfare' }); broadcastFX('confetti', { count: 70 });
+          state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'legend', icon: job.icon, stamp: '100% 합격!', badge: '취업 확정', title: `${job.name} 취직 성공!`, desc: `월급 ${fmtMan(job.base)}부터 시작합니다!`, choices: [{ id: 'ok', label: '확인하고 계속하기' }] };
+          broadcastState(); return;
+        }
+        const rollValue = Math.random() * 100;
+        const success = rollValue < pct;
+        await runChanceAnimation(p, `${job.icon} ${job.name} 면접 판정!`, `합격 확률 ${pct}%`, pct, rollValue, async () => {
+          if (success) {
+            const miracle = pct < 45;
+            p.jobId = job.id; p.jobRank = 1;
+            if (miracle) { p.luck = Math.min(100, p.luck + 2); p.assets += 100; }
+            broadcastFX('sound', { sound: 'fanfare' }); broadcastFX('confetti', { count: miracle ? 150 : 90 });
+            state.activeEvent = {
+              id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'legend', icon: job.icon,
+              stamp: miracle ? '기적의 합격!' : '면접 합격!', badge: miracle ? '대박 역전 취업!' : '취업 성공',
+              title: `${job.name} 합격!`,
+              desc: miracle ? `단 ${pct}% 확률을 뚫었어요! (축하금 +100만원 & 운세 +2 보너스!)` : `월급 ${fmtMan(job.base)}의 ${job.name}로 힘차게 출발합니다!`,
+              choices: [{ id: 'ok', label: '좋아요! 계속하기' }]
+            };
+          } else {
+            const k = getBestReqStatKey(job), nm = { intel: '지력', health: '체력', sense: '센스' }[k];
+            const gained = addStat(p, k, 2);
+            const fallbackMsg = !p.jobId ? (p.jobId = PART_TIME_JOB.id, p.jobRank = 1, '임시직 [알바생 / 단기 크루] 확정 배정') : `기존 직업 [${findJob(p.jobId)?.name}] 유지`;
+            broadcastFX('sound', { sound: 'mishap' });
+            state.activeEvent = {
+              id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'danger', icon: '🧾',
+              stamp: '탈락!', badge: '면접 결과 (경험치 획득!)', title: `${job.name} 아쉽지만 탈락!`,
+              desc: `${fallbackMsg} + 경험치 보상으로 ${nm} +${gained} 상승!\n다음엔 더 높은 확률로 도전할 수 있어요.`,
+              choices: [{ id: 'ok', label: '확정하고 다음으로 진행' }]
+            };
+          }
+          broadcastState();
+        });
+        return;
+      }
+      if (ev.kind === 'promo_check' && c.id === 'promo-try') {
+        const job = findJob(c.jobId || p.jobId);
+        const pct = calcPromoChance(p, job);
+        const rollValue = Math.random() * 100;
+        const success = rollValue < pct;
+        await runChanceAnimation(p, `${job.icon} ${job.name} 승진 심사!`, `승진 확률 ${pct}%`, pct, rollValue, async () => {
+          if (success) {
+            p.jobRank++;
+            broadcastFX('sound', { sound: 'fanfare' }); broadcastFX('confetti', { count: 100 });
+            window.Board3D?.spawnBurst?.(board.nodeMap[p.pos], 0xfbbf24);
+            state.activeEvent = {
+              id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'legend', icon: '🏆',
+              stamp: '승진 성공!', badge: '축하합니다!', title: `${RANK_NAMES[p.jobRank - 1]} 승진!`,
+              desc: `${job.name} 등급이 올랐어요! 다음 월급날부터 급여가 대폭 상승합니다.`,
+              choices: [{ id: 'ok', label: '최고야!' }]
+            };
+          } else {
+            const k = getBestReqStatKey(job), nm = { intel: '지력', health: '체력', sense: '센스' }[k];
+            const gained = addStat(p, k, 2);
+            broadcastFX('sound', { sound: 'mishap' });
+            state.activeEvent = {
+              id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'normal', icon: '📈',
+              stamp: '다음 기회!', badge: '승진 심사 결과', title: '실무 경험 축적!',
+              desc: `아쉽지만 이번엔 등급을 유지했어요. 대신 ${nm} +${gained} 상승해 다음 승진 확률이 올라갔습니다!`,
+              choices: [{ id: 'ok', label: '확인하고 계속하기' }]
+            };
+          }
+          broadcastState();
+        });
+        return;
+      }
       else if (ev.kind === 'love_confess' && c.id === 'confess') {
         if (Math.random() * 100 < c.chance) {
           p.spouse = { partnerId: p.dating.partnerId, affection: 60 }; p.dating = null;

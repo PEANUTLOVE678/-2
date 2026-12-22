@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>드림 라이프 3D: 평생 에디션 v3</title>
+  <title>드림 라이프 3D: 평생 에디션 v6</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="importmap">
   {
@@ -146,7 +146,7 @@
       <div class="text-center mb-3 sm:mb-4 pointer-events-none">
         <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/92 border-2 border-white shadow-md mb-1.5">
           <span class="text-base">🌐</span>
-          <span class="text-xs font-extrabold text-sky-600">GitHub Pages · Zero-Server P2P 온라인 · ~340칸 초대형 3D 보드게임</span>
+          <span class="text-xs font-extrabold text-sky-600">GitHub Pages · Zero-Server P2P 온라인 · 1,000칸 초대형 3D 보드게임</span>
         </div>
         <h1 class="font-title text-4xl sm:text-6xl text-white drop-shadow-[0_5px_0_rgba(15,23,42,0.28)]">
           <span class="text-[#ff6b6b]">드</span><span class="text-[#ffa94d]">림</span>
@@ -240,7 +240,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="grid grid-cols-4 gap-1.5 flex-1 text-center text-[10px] font-bold text-slate-600">
-              <div class="bg-white/85 rounded-xl p-1.5 border border-white">🗺️ ~340칸</div>
+              <div class="bg-white/85 rounded-xl p-1.5 border border-white">🗺️ 1,000칸</div>
               <div class="bg-white/85 rounded-xl p-1.5 border border-white">🛍️ 상점·가방</div>
               <div class="bg-white/85 rounded-xl p-1.5 border border-white">💎 보물감정</div>
               <div class="bg-white/85 rounded-xl p-1.5 border border-white">🏆 역전시상</div>
@@ -281,8 +281,8 @@
         <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 bg-slate-50/90 p-3 rounded-2xl border-2 border-slate-100">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-extrabold text-slate-500">코스</span>
-            <button type="button" data-course="lifetime" class="course-btn btn-toy btn-lemon px-3 text-xs min-h-[40px]">🌟 평생 (~340칸)</button>
-            <button type="button" data-course="short" class="course-btn btn-toy btn-white px-3 text-xs min-h-[40px]">⚡ 단축 (~150칸)</button>
+            <button type="button" data-course="lifetime" class="course-btn btn-toy btn-lemon px-3 text-xs min-h-[40px]">🌟 평생 (1,000칸)</button>
+            <button type="button" data-course="short" class="course-btn btn-toy btn-white px-3 text-xs min-h-[40px]">⚡ 단축 (~195칸)</button>
             <button id="btn-ai-speed" type="button" class="btn-toy btn-white px-3 text-xs min-h-[40px]">AI 속도: 1x</button>
           </div>
           <div class="flex flex-wrap items-center gap-2 justify-end">
@@ -325,17 +325,18 @@
         <div class="relative flex-1 h-2.5 rounded-full bg-gradient-to-r from-pink-200 via-sky-300 via-emerald-300 via-amber-300 to-purple-400">
           <div id="timeline-markers" class="absolute inset-0"></div>
         </div>
-        <span id="hud-progress-label" class="text-[11px] font-black text-slate-600 shrink-0">0 / 340칸</span>
+        <span id="hud-progress-label" class="text-[11px] font-black text-slate-600 shrink-0">1 / 1,000칸</span>
       </div>
     </div>
 
     <footer class="px-2.5 sm:px-4 pb-2.5 flex items-end justify-between gap-2">
       <div class="flex flex-col gap-1.5 hud-interactive">
         <div id="hand-cards" class="flex items-center gap-1.5 flex-wrap"></div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button id="btn-open-bag" type="button" class="btn-toy btn-mint px-3 text-xs min-h-[44px]">🎒 내 가방</button>
           <button id="btn-open-profile" type="button" class="btn-toy btn-white px-3 text-xs min-h-[44px]">📋 상태창</button>
           <button id="btn-open-stock" type="button" class="btn-toy btn-white px-3 text-xs min-h-[44px]">📈 주식</button>
+          <button id="btn-open-house" type="button" class="btn-toy btn-white px-3 text-xs min-h-[44px]">🏠 집</button>
           <button id="btn-hud-ai-speed" type="button" class="btn-toy btn-white px-2.5 text-xs min-h-[44px]">🤖 1x</button>
           <button id="btn-ai-skip-hud" type="button" class="hidden btn-toy btn-coral px-2.5 text-xs min-h-[44px]">⏭ AI 턴 스킵</button>
         </div>
@@ -447,6 +448,20 @@
     </div>
   </div>
 
+  <div id="house-modal" class="hidden fixed inset-0 z-[56] bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel p-5 w-full max-w-lg animate-pop max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <h3 class="font-title text-2xl text-slate-800 truncate">🏠 드림 부동산</h3>
+          <span id="house-turn-badge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0">내 차례 구매 가능</span>
+        </div>
+        <button id="btn-close-house" type="button" class="btn-toy btn-white px-3 text-xs min-h-[36px] shrink-0">닫기</button>
+      </div>
+      <div id="house-current-info" class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900 mb-3 flex items-center justify-between gap-2 flex-wrap"></div>
+      <div id="house-list" class="space-y-2"></div>
+    </div>
+  </div>
+
   <div id="profile-modal" class="hidden fixed inset-0 z-[55] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel p-5 w-full max-w-md animate-pop max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
@@ -464,11 +479,12 @@
         <button id="btn-close-legend" type="button" class="btn-toy btn-white px-3 text-xs min-h-[36px]">닫기</button>
       </div>
       <div class="space-y-2 text-xs font-bold text-slate-700">
-        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">🗺️ <b>초대형 2배 코스</b>: 평생 모드 ~340칸 / 단축 모드 ~150칸!</div>
+        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">🗺️ <b>초대형 코스</b>: 평생 모드 1,000칸 / 단축 모드 ~195칸!</div>
         <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">🛍️ <b>상점 & 가방</b>: 10종 아이템 구매 후 내 턴 룰렛 전에 사용!</div>
         <div class="p-2.5 rounded-xl bg-pink-50 border border-pink-200">💖 <b>20명 인연 & 빠른 육아</b>: 평생 6턴/단축 3턴 만에 자녀가 어른으로 성장!</div>
         <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">💼 <b>커리어 승진</b>: 이미 정규직이 있으면 강제 이직 없이 승진 심사!</div>
-        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">💎 <b>보물 감정 & 역전 시상식</b>: 최종 감정가 + 지력·체력·센스 1위 보너스로 대역전!</div>
+        <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">🏠 <b>집 & 다자녀</b>: 더 비싼 집을 사면 최대 15명까지 출산! (벌칙칸은 무조건 -500만 · 마이너스 허용)</div>
+        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">💎 <b>보물 감정 & 역전 시상식</b>: 최종 감정가 + 집·주식 가치 + 지력·체력·센스 1위 보너스!</div>
       </div>
     </div>
   </div>
@@ -720,7 +736,26 @@
       { id: 'm10', gender: 'male', name: '재민', role: '로봇공학 박사', tier: 5, emoji: '🤖', color: '#fde047', pref: 'intel', line: '미래를 함께 설계할 사람은 당신뿐이에요.' }
     ].map(p => ({ ...p, salary: p.tier * 320 }));
 
-    const KID_NAMES = ['하율', '민서', '서진', '지우', '도하', '아린', '유준', '예린', '지안', '시현'];
+    const KID_NAMES = [
+      '하율', '민서', '서진', '지우', '도하', '아린', '유준', '예린', '지안', '시현',
+      '하준', '서연', '도윤', '수빈', '지호', '채원', '시우', '나은', '예준', '다은',
+      '주원', '소율', '은우', '하린'
+    ];
+
+    // House Upgrades (higher tier = higher maxKids; exact user-specified prices: 2000 / 3000 / 4500 / 6000)
+    const HOUSES = [
+      { id: 'studio',  tier: 0, name: '기본 원룸',         icon: '🛖', price: 0,    maxKids: 3,  desc: '기본 제공 · 자녀 최대 3명' },
+      { id: 'villa',   tier: 1, name: '아담한 빌라',       icon: '🏡', price: 2000, maxKids: 5,  desc: '1단계 · 자녀 최대 5명' },
+      { id: 'apt',     tier: 2, name: '가족 아파트',       icon: '🏢', price: 3000, maxKids: 7,  desc: '2단계 · 자녀 최대 7명' },
+      { id: 'town',    tier: 3, name: '테라스 타운하우스', icon: '🏘️', price: 4500, maxKids: 10, desc: '3단계 · 자녀 최대 10명' },
+      { id: 'mansion', tier: 4, name: '드림 대저택',       icon: '🏰', price: 6000, maxKids: 15, desc: '4단계 · 자녀 최대 15명' }
+    ];
+    const findHouse = id => HOUSES.find(h => h.id === id) || HOUSES[0];
+    const getPlayerHouse = p => findHouse(p?.houseId || 'studio');
+    const getMaxKids = p => getPlayerHouse(p).maxKids;
+    function ensureHouseState() {
+      (state.players || []).forEach(p => { if (!HOUSES.some(h => h.id === p.houseId)) p.houseId = 'studio'; });
+    }
 
     // 10 Shop Items
     const SHOP_ITEMS = [
@@ -780,6 +815,7 @@
       talent:   { bg: '#f472b6', rim: '#be185d', icon: '🌟', label: '재능' },
       money_up: { bg: '#34d399', rim: '#047857', icon: '₩', label: '자산+' },
       money_dn: { bg: '#f87171', rim: '#b91c1c', icon: '💸', label: '지출' },
+      penalty:  { bg: '#ef4444', rim: '#7f1d1d', icon: '⚠️', label: '벌칙' },
       stat:     { bg: '#38bdf8', rim: '#0369a1', icon: '★', label: '능력치' },
       luck:     { bg: '#a78bfa', rim: '#6d28d9', icon: '🍀', label: '운세' },
       card:     { bg: '#fb923c', rim: '#c2410c', icon: '🎲', label: '카드' },
@@ -825,27 +861,67 @@
       return ['intel', 'health', 'sense'].sort((a, b) => (job.req[b] || 0) - (job.req[a] || 0))[0];
     }
 
-    /* --- 5. Doubled Board Generator (~340 lifetime / ~150 short) + Non-Overlap Solver --- */
-    function enforceNonOverlappingTiles(nodes, minDist = 3.35) {
-      for (let iter = 0; iter < 50; iter++) {
-        let moved = false;
+    /* --- 5. Exact 1,000-Tile Board Generator (1,000 lifetime / 195 short) + Fast Spatial-Hash Solver --- */
+    function enforceNonOverlappingTiles(nodes, minDist = 3.30) {
+      const cell = minDist * 1.15;
+      for (let iter = 0; iter < 80; iter++) {
+        const grid = new Map();
         for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const a = nodes[i], b = nodes[j];
-            const dx = b.x - a.x, dz = b.z - a.z;
-            let dist = Math.hypot(dx, dz);
-            if (dist < minDist) {
-              dist = Math.max(0.001, dist);
-              const overlap = (minDist - dist) * 0.52;
-              const nx = dx / dist, nz = dz / dist;
-              if (a.type !== 'start' && a.type !== 'goal') { a.x -= nx * overlap; a.z -= nz * overlap; }
-              if (b.type !== 'start' && b.type !== 'goal') { b.x += nx * overlap; b.z += nz * overlap; }
-              moved = true;
+          const n = nodes[i];
+          const key = `${Math.floor(n.x / cell)},${Math.floor(n.z / cell)}`;
+          let bucket = grid.get(key);
+          if (!bucket) { bucket = []; grid.set(key, bucket); }
+          bucket.push(i);
+        }
+        let moved = false;
+        const minD2 = minDist * minDist;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          const cx = Math.floor(a.x / cell), cz = Math.floor(a.z / cell);
+          for (let ox = -1; ox <= 1; ox++) {
+            for (let oz = -1; oz <= 1; oz++) {
+              const bucket = grid.get(`${cx + ox},${cz + oz}`);
+              if (!bucket) continue;
+              for (let bi = 0; bi < bucket.length; bi++) {
+                const j = bucket[bi];
+                if (j <= i) continue;
+                const b = nodes[j];
+                const dx = b.x - a.x, dz = b.z - a.z;
+                const d2 = dx * dx + dz * dz;
+                if (d2 < minD2) {
+                  const d = Math.sqrt(d2) || 0.01;
+                  const push = (minDist - d) * 0.52;
+                  const nx = d2 > 0.0001 ? (dx / d) * push : push;
+                  const nz = d2 > 0.0001 ? (dz / d) * push : 0;
+                  a.x -= nx; a.z -= nz; b.x += nx; b.z += nz;
+                  moved = true;
+                }
+              }
             }
           }
         }
         if (!moved) break;
       }
+    }
+
+    function samplePolyline(ctrlPts, count) {
+      const segLens = [], cum = [0];
+      for (let i = 0; i < ctrlPts.length - 1; i++) {
+        const d = Math.hypot(ctrlPts[i + 1][0] - ctrlPts[i][0], ctrlPts[i + 1][1] - ctrlPts[i][1]);
+        segLens.push(d); cum.push(cum[cum.length - 1] + d);
+      }
+      const total = cum[cum.length - 1] || 1;
+      const pts = [];
+      for (let k = 0; k < count; k++) {
+        const t = (k + 1) / (count + 1);
+        const s = t * total;
+        let idx = 0;
+        while (idx < segLens.length - 1 && cum[idx + 1] < s) idx++;
+        const u = (s - cum[idx]) / (segLens[idx] || 1);
+        const p0 = ctrlPts[idx], p1 = ctrlPts[idx + 1];
+        pts.push([p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u]);
+      }
+      return pts;
     }
 
     function buildBoard(course = 'lifetime') {
@@ -854,106 +930,117 @@
         const id = nextId++; nodes.push({ id, x, z, type, era, label: label || TILE_META[type].label, next, ...extra }); return id;
       };
       const pick = (pool, i) => pool[i % pool.length];
-      const mainPool = ['money_up','stat','shop','love','luck','card','money_dn','treasure','chest','money_up','stat','love','shop'];
-      const lovePool = ['love','love','shop','luck','money_up','love','treasure','card','love'];
-      const workPool = ['job','money_up','stat','payday','shop','job','card','stat','treasure'];
-      const gamblePool = ['gamble','treasure','money_dn','gamble','luck','shop','gamble','chest'];
-      const mult = course === 'lifetime' ? 1 : 0.44;
-      const sc = n => Math.max(8, Math.round(n * mult));
+      const mainPool = ['money_up','stat','shop','love','luck','card','penalty','money_dn','treasure','chest','money_up','stat','love','shop','penalty'];
+      const lovePool = ['love','love','shop','luck','money_up','penalty','love','treasure','card','love'];
+      const workPool = ['job','money_up','stat','payday','shop','penalty','job','card','stat','treasure'];
+      const gamblePool = ['gamble','treasure','penalty','money_dn','gamble','luck','shop','gamble','chest'];
+      const infPool = ['stat','luck','money_up','shop','card','treasure','chest','penalty'];
+      const stuPool = ['stat','money_up','shop','luck','card','treasure','penalty'];
+      const twiPool = ['money_up','luck','shop','love','stat','treasure','penalty'];
+
+      // Lifetime EXACT total: 7 fixed + 86 + 100 + 61 + 115*2 + 64*2 + 110*2 + 84*2 = 1,000 nodes (goalId = 999)
+      const isLife = course === 'lifetime';
+      const infLen    = isLife ? 86  : 16;
+      const stuLen    = isLife ? 100 : 20;
+      const stuSubLen = isLife ? 61  : 12;
+      const adLen     = isLife ? 115 : 22;
+      const brLen     = isLife ? 64  : 12;
+      const midLen    = isLife ? 110 : 20;
+      const twiLen    = isLife ? 84  : 16;
 
       // 1. Infant Playground Island (SW)
       let prev = null;
-      const infLen = sc(34);
-      for (let i = 0; i < infLen; i++) {
-        const t = i / Math.max(1, infLen - 1);
-        const type = i === 0 ? 'start' : (i === 2 ? 'talent' : pick(['stat','luck','money_up','shop','card','treasure','chest'], i));
-        const id = add(-98 + t * 44, 46 + Math.sin(t * Math.PI * 2.1) * 10, type, 'infant', i === 0 ? '유아 출발' : (i === 2 ? '재능결정' : null), []);
+      const infPts = samplePolyline([[-206, 112], [-194, 62], [-176, 124], [-158, 56], [-140, 128], [-122, 62], [-106, 100]], infLen);
+      infPts.forEach(([x, z], i) => {
+        const type = i === 0 ? 'start' : (i === 2 ? 'talent' : pick(infPool, i));
+        const id = add(x, z, type, 'infant', i === 0 ? '유아 출발' : (i === 2 ? '재능결정' : null), []);
         if (prev !== null) nodes[prev].next.push(id); prev = id;
-      }
+      });
 
       // 2. Student Campus + Dream Training Sub-map
-      const stuEntry = add(-50, 44, 'branch', 'student', '학생 갈림길', [], {
+      const stuEntry = add(-102, 88, 'branch', 'student', '학생 갈림길', [], {
         branchTitle: '학생기 진로 선택!', branchOpts: [{ title: '캠퍼스 본선 길', desc: '안정적인 학교 생활 & 상점' }, { title: '꿈나무 특훈 섬', desc: '능력치 대폭 상승 & 보물/카드!' }]
       });
       nodes[prev].next.push(stuEntry);
 
       let prevM = stuEntry, prevS = stuEntry;
-      const stuLen = sc(40);
-      for (let i = 0; i < stuLen; i++) {
-        const t = (i + 1) / (stuLen + 1);
-        const id = add(-46 + t * 42, 40 + Math.cos(t * Math.PI * 2.2) * 8, i % 9 === 0 ? 'payday' : pick(['stat','money_up','shop','luck','card','treasure'], i), 'student', null, []);
+      samplePolyline([[-102, 88], [-88, 50], [-72, 92], [-56, 46], [-40, 92], [-24, 48], [-8, 86], [6, 72]], stuLen).forEach(([x, z], i) => {
+        const id = add(x, z, i % 10 === 0 ? 'payday' : pick(stuPool, i), 'student', null, []);
         nodes[prevM].next.push(id); prevM = id;
-      }
-      const stuSubLen = sc(24);
-      for (let i = 0; i < stuSubLen; i++) {
-        const ang = Math.PI - (i / Math.max(1, stuSubLen - 1)) * Math.PI;
-        const id = add(-25 + Math.cos(ang) * 18, 62 + Math.sin(ang) * 12, i % 3 === 0 ? 'stat' : (i % 4 === 0 ? 'treasure' : 'card'), 'student', i === 0 ? '특훈섬' : null, []);
+      });
+      samplePolyline([[-102, 88], [-94, 124], [-76, 146], [-50, 154], [-22, 150], [0, 132], [6, 104], [6, 72]], stuSubLen).forEach(([x, z], i) => {
+        const type = i % 9 === 5 ? 'penalty' : (i % 3 === 0 ? 'stat' : (i % 4 === 0 ? 'treasure' : 'card'));
+        const id = add(x, z, type, 'student', i === 0 ? '특훈섬' : null, []);
         nodes[prevS].next.push(id); prevS = id;
-      }
-      const stuMerge = add(-2, 40, 'job', 'adult', '커리어 시작!', []);
+      });
+      const stuMerge = add(6, 72, 'job', 'adult', '커리어 시작!', []);
       nodes[prevM].next.push(stuMerge); nodes[prevS].next.push(stuMerge);
 
       // 3. Adult Vivid City (Love vs Work) + Healing Resort Sub-map
-      const adEntry = add(4, 36, 'branch', 'adult', '집중 루트', [], {
+      const adEntry = add(14, 70, 'branch', 'adult', '집중 루트', [], {
         branchTitle: '성년기 집중 선택!', branchOpts: [{ title: '💖 애정 집중 루트', desc: '연애·데이트·선물 상점 가득!' }, { title: '💼 직업 집중 루트', desc: '승진·월급·능력치 집중!' }]
       });
       nodes[stuMerge].next.push(adEntry);
 
       let pL = adEntry, pW = adEntry;
-      const adLen = sc(46);
-      for (let i = 0; i < adLen; i++) {
-        const t = (i + 1) / (adLen + 1), x = 8 + t * 52;
-        const idL = add(x, 22 - Math.sin(t * Math.PI) * 10, i % 8 === 7 ? 'payday' : pick(lovePool, i), 'adult', null, []);
-        const idW = add(x, 48 + Math.sin(t * Math.PI) * 10, i % 7 === 6 ? 'payday' : pick(workPool, i), 'adult', null, []);
-        nodes[pL].next.push(idL); nodes[pW].next.push(idW); pL = idL; pW = idW;
-      }
+      samplePolyline([[14, 70], [26, 30], [44, 54], [62, 14], [82, 50], [102, 14], [122, 50], [140, 18], [154, 50]], adLen).forEach(([x, z], i) => {
+        const idL = add(x, z, i % 9 === 8 ? 'payday' : pick(lovePool, i), 'adult', null, []);
+        nodes[pL].next.push(idL); pL = idL;
+      });
+      samplePolyline([[14, 70], [28, 110], [46, 78], [64, 122], [84, 82], [104, 124], [124, 84], [142, 116], [154, 50]], adLen).forEach(([x, z], i) => {
+        const idW = add(x, z, i % 8 === 7 ? 'payday' : pick(workPool, i), 'adult', null, []);
+        nodes[pW].next.push(idW); pW = idW;
+      });
 
-      const adMerge = add(64, 32, 'branch', 'adult', '리조트 분기', [], {
+      const adMerge = add(154, 50, 'branch', 'adult', '리조트 분기', [], {
         branchTitle: '성년기 후반 선택!', branchOpts: [{ title: '도시 본선 도로', desc: '안정적인 급여와 상점' }, { title: '힐링 리조트 섬', desc: '운세·데이트·보물 대박!' }]
       });
       nodes[pL].next.push(adMerge); nodes[pW].next.push(adMerge);
 
       let pC = adMerge, pR = adMerge;
-      const brLen = sc(26);
-      for (let i = 0; i < brLen; i++) {
-        const t = (i + 1) / (brLen + 1);
-        const idC = add(68 + t * 24, 24 - t * 44, i % 7 === 0 ? 'payday' : pick(mainPool, i), 'adult', null, []);
-        const idR = add(84 + Math.sin(t * Math.PI) * 14, 24 - t * 46, i % 2 === 0 ? 'love' : (i % 3 === 0 ? 'treasure' : 'luck'), 'adult', i === 0 ? '리조트섬' : null, []);
-        nodes[pC].next.push(idC); nodes[pR].next.push(idR); pC = idC; pR = idR;
-      }
+      samplePolyline([[154, 50], [140, 28], [158, 8], [140, -14], [158, -34], [152, -56]], brLen).forEach(([x, z], i) => {
+        const idC = add(x, z, i % 8 === 0 ? 'payday' : pick(mainPool, i), 'adult', null, []);
+        nodes[pC].next.push(idC); pC = idC;
+      });
+      samplePolyline([[154, 50], [184, 36], [206, 12], [208, -14], [190, -38], [152, -56]], brLen).forEach(([x, z], i) => {
+        const type = i % 10 === 6 ? 'penalty' : (i % 2 === 0 ? 'love' : (i % 3 === 0 ? 'treasure' : 'luck'));
+        const idR = add(x, z, type, 'adult', i === 0 ? '리조트섬' : null, []);
+        nodes[pR].next.push(idR); pR = idR;
+      });
 
       // 4. Middle Age Golden Hills + Business Adventure Sub-map
-      const midEntry = add(90, -26, 'branch', 'middle', '중년 선택', [], {
+      const midEntry = add(152, -56, 'branch', 'middle', '중년 선택', [], {
         branchTitle: '중장년기 집중 선택!', branchOpts: [{ title: '💖 가족·애정 루트', desc: '배우자 애정도 & 출산/육아!' }, { title: '🏢 비즈니스 모험 섬', desc: '승진·보물·고수익 투자!' }]
       });
       nodes[pC].next.push(midEntry); nodes[pR].next.push(midEntry);
 
       let pML = midEntry, pMW = midEntry;
-      const midLen = sc(44);
-      for (let i = 0; i < midLen; i++) {
-        const t = (i + 1) / (midLen + 1), x = 84 - t * 80;
-        const idML = add(x, -30 - Math.sin(t * Math.PI) * 9, i % 8 === 0 ? 'payday' : pick(lovePool, i), 'middle', null, []);
-        const idMW = add(x, -52 - Math.sin(t * Math.PI) * 11, i % 7 === 0 ? 'payday' : pick(workPool, i), 'middle', i === 0 ? '모험섬' : null, []);
-        nodes[pML].next.push(idML); nodes[pMW].next.push(idMW); pML = idML; pMW = idMW;
-      }
+      samplePolyline([[152, -56], [138, -86], [116, -54], [94, -88], [72, -52], [50, -88], [28, -54], [8, -80], [-8, -74]], midLen).forEach(([x, z], i) => {
+        const idML = add(x, z, i % 9 === 0 ? 'payday' : pick(lovePool, i), 'middle', null, []);
+        nodes[pML].next.push(idML); pML = idML;
+      });
+      samplePolyline([[152, -56], [142, -118], [118, -144], [96, -106], [72, -148], [48, -108], [24, -142], [2, -108], [-8, -74]], midLen).forEach(([x, z], i) => {
+        const idMW = add(x, z, i % 8 === 0 ? 'payday' : pick(workPool, i), 'middle', i === 0 ? '모험섬' : null, []);
+        nodes[pMW].next.push(idMW); pMW = idMW;
+      });
 
       // 5. Twilight Sunset Beach & 한방역전섬
-      const twiEntry = add(-2, -38, 'branch', 'twilight', '황혼 갈림길', [], {
+      const twiEntry = add(-8, -74, 'branch', 'twilight', '황혼 갈림길', [], {
         branchTitle: '황혼기 마지막 승부!', branchOpts: [{ title: '🌅 노을 해변 본선', desc: '안전하게 자산을 지키며 골인!' }, { title: '🌋 한방역전섬 (대박!)', desc: '잭팟 & 신화 보물 찬스!' }]
       });
       nodes[pML].next.push(twiEntry); nodes[pMW].next.push(twiEntry);
 
       let pSafe = twiEntry, pGam = twiEntry;
-      const twiLen = sc(34);
-      for (let i = 0; i < twiLen; i++) {
-        const t = (i + 1) / (twiLen + 1);
-        const idS = add(-8 - t * 72, -28 - Math.sin(t * Math.PI) * 9, i % 7 === 0 ? 'payday' : pick(['money_up','luck','shop','love','stat','treasure'], i), 'twilight', null, []);
-        const ang = (t * Math.PI * 1.45) + 0.25;
-        const idG = add(-52 + Math.cos(ang) * 26, -68 + Math.sin(ang) * 16, pick(gamblePool, i), 'twilight', i === 0 ? '역전섬' : null, []);
-        nodes[pSafe].next.push(idS); nodes[pGam].next.push(idG); pSafe = idS; pGam = idG;
-      }
+      samplePolyline([[-8, -74], [-30, -38], [-54, -74], [-78, -32], [-102, -68], [-126, -32], [-150, -60], [-166, -28], [-174, -18]], twiLen).forEach(([x, z], i) => {
+        const idS = add(x, z, i % 8 === 0 ? 'payday' : pick(twiPool, i), 'twilight', null, []);
+        nodes[pSafe].next.push(idS); pSafe = idS;
+      });
+      samplePolyline([[-8, -74], [-26, -112], [-46, -146], [-74, -170], [-106, -174], [-136, -158], [-158, -130], [-170, -88], [-174, -18]], twiLen).forEach(([x, z], i) => {
+        const idG = add(x, z, pick(gamblePool, i), 'twilight', i === 0 ? '역전섬' : null, []);
+        nodes[pGam].next.push(idG); pGam = idG;
+      });
 
-      const goalId = add(-88, -12, 'goal', 'goal', '무지개 성!', []);
+      const goalId = add(-174, -18, 'goal', 'goal', '무지개 성!', []);
       nodes[pSafe].next.push(goalId); nodes[pGam].next.push(goalId);
 
       nodes.forEach(n => {
@@ -962,7 +1049,7 @@
         }
       });
 
-      enforceNonOverlappingTiles(nodes, 3.35);
+      enforceNonOverlappingTiles(nodes, 3.30);
       return { course, nodes, nodeMap: Object.fromEntries(nodes.map(n => [n.id, n])), goalId };
     }
 
@@ -1125,7 +1212,7 @@
           : `🔒 ${state.stockNews} — 모두의 턴이 ${STOCK_ROUND_INTERVAL}바퀴 돌 때마다 거래가 열립니다. (다음 개장까지 ${remRounds}바퀴 남음)`);
       const evalVal = getStockPortfolioValue(p);
       $('stock-trader-info').innerHTML = `<span>${p.face} <b>${p.nickname}</b>${!state.isOnline && isWin && state.stockPendingIds.length > 1 ? ` <span class="text-amber-600">(${state.stockPendingIds.length}명 남음)</span>` : ''}</span>
-        <span class="flex items-center gap-2"><span class="text-emerald-600 font-black">현금 ${fmtMoney(p.assets)}</span><span class="text-sky-600 font-black">주식 ${fmtMoney(evalVal)}</span></span>`;
+        <span class="flex items-center gap-2"><span class="${p.assets < 0 ? 'text-rose-600' : 'text-emerald-600'} font-black">현금 ${fmtMoney(p.assets)}</span><span class="text-sky-600 font-black">주식 ${fmtMoney(evalVal)}</span></span>`;
       const listEl = $('stock-list');
       listEl.innerHTML = state.stocks.map(st => {
         const meta = findStockMeta(st.id); if (!meta) return '';
@@ -1135,7 +1222,7 @@
         const pctTxt = `${pct > 0 ? '▲ +' : (pct < 0 ? '▼ ' : '')}${pct.toFixed(1)}%`;
         const pnl = h.shares > 0 ? (st.price - h.avgPrice) * h.shares : 0;
         const pnlTxt = h.shares > 0 ? `보유 ${h.shares}주 · 평단 ${fmtMoney(h.avgPrice)} (${pnl >= 0 ? '+' : ''}${fmtMoney(pnl)})` : '보유 없음';
-        const maxBuy = Math.floor(p.assets / st.price);
+        const maxBuy = Math.max(0, Math.floor(p.assets / st.price));
         return `<div class="p-3 rounded-2xl bg-white border-2 border-slate-100 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -1200,13 +1287,69 @@
     };
     const canControl = p => !p ? false : (!state.isOnline ? !p.isAI : (p.id === myPeerId || (p.isAI && isHost)));
 
+    /* --- 6.8. House Purchase & Upgrade System --- */
+    function buyHouse(p, houseId) {
+      ensureHouseState();
+      if (!p) return { ok: false, msg: '플레이어를 찾을 수 없어요.' };
+      const cur = getPlayerHouse(p);
+      const target = HOUSES.find(h => h.id === houseId);
+      if (!target) return { ok: false, msg: '존재하지 않는 집입니다.' };
+      if (target.tier <= cur.tier) return { ok: false, msg: '이미 보유 중이거나 더 낮은 등급의 집이에요.' };
+      const cost = target.price - cur.price;
+      if (p.assets < cost) return { ok: false, msg: `현금이 부족해요! (필요: ${fmtMoney(cost)})` };
+      p.assets -= cost;
+      p.houseId = target.id;
+      return { ok: true, cost, house: target, msg: `${target.icon} ${target.name} 입주! (자녀 최대 ${target.maxKids}명)` };
+    }
+    function getActiveHouseViewer() {
+      const pid = state.isOnline ? myPeerId : currentPlayer()?.id;
+      return state.players.find(x => x.id === pid) || currentPlayer();
+    }
+    function renderHouseModal() {
+      ensureHouseState();
+      const modal = $('house-modal'); if (!modal) return;
+      const p = getActiveHouseViewer(); if (!p) return;
+      const curHouse = getPlayerHouse(p);
+      const canBuy = isMyTurn() && state.phase === 'turn_start' && !p.isAI;
+      const badge = $('house-turn-badge');
+      badge.textContent = canBuy ? '내 차례 구매 가능' : (p.id === currentPlayer()?.id ? '턴 시작 시 구매 가능' : '내 차례 대기');
+      badge.className = `text-[11px] font-black px-2 py-0.5 rounded-full border shrink-0 ${canBuy ? 'bg-emerald-100 text-emerald-700 border-emerald-300' : 'bg-slate-100 text-slate-600 border-slate-300'}`;
+      $('house-current-info').innerHTML = `<span>${p.face} <b>${p.nickname}</b> · 현재 집: ${curHouse.icon} <b>${curHouse.name}</b></span>
+        <span class="flex items-center gap-2"><span class="text-pink-600 font-black">자녀 ${(p.kids || []).length}/${curHouse.maxKids}명</span><span class="${p.assets < 0 ? 'text-rose-600' : 'text-emerald-600'} font-black">현금 ${fmtMoney(p.assets)}</span></span>`;
+      const listEl = $('house-list');
+      listEl.innerHTML = HOUSES.map(h => {
+        const isOwned = h.id === curHouse.id;
+        const isLower = h.tier < curHouse.tier;
+        const cost = Math.max(0, h.price - curHouse.price);
+        const afford = p.assets >= cost;
+        const btnLabel = isOwned ? '현재 거주 중' : (isLower ? '보유 완료' : (curHouse.tier > 0 ? `업그레이드 (${fmtMoney(cost)})` : `구매 (${fmtMoney(cost)})`));
+        const btnCls = isOwned ? 'btn-mint' : (isLower ? 'btn-white' : (afford && canBuy ? 'btn-lemon' : 'btn-white'));
+        const cardBorder = isOwned ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-100 bg-white';
+        const priceTxt = h.price === 0 ? '무료 (기본)' : `정가 ${fmtMoney(h.price)}${h.tier > curHouse.tier && curHouse.tier > 0 ? ` · 차액 ${fmtMoney(cost)}` : ''}`;
+        return `<div class="p-3 rounded-2xl border-2 ${cardBorder} flex items-center justify-between gap-2.5 flex-wrap">
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-black text-slate-800 flex items-center gap-1.5 flex-wrap">
+              <span class="text-lg">${h.icon}</span> ${h.name}
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-pink-100 text-pink-700 border border-pink-200">최대 ${h.maxKids}명</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-500 mt-0.5">${priceTxt} · ${h.desc}</div>
+          </div>
+          <button type="button" data-house="${h.id}" class="house-buy-btn btn-toy ${btnCls} px-3 text-xs min-h-[36px] shrink-0" ${(!canBuy || isOwned || isLower || !afford) ? 'disabled' : ''}>${btnLabel}</button>
+        </div>`;
+      }).join('');
+      listEl.querySelectorAll('.house-buy-btn').forEach(b => b.onclick = () => {
+        if (!canBuy) return;
+        sendToHost({ type: 'BUY_HOUSE', playerId: p.id, houseId: b.dataset.house });
+      });
+    }
+
     function createPlayer(id, nickname, romancePref, colorId, face, hat, isAI = false, aiTrait = null) {
       return {
         id, nickname, romancePref: romancePref || 'all', colorId, face, hat, isAI, aiTrait, ready: true,
         pos: 0, assets: 500,
         stats: { intel: 2, health: 2, sense: 2 }, talent: null, luck: 50,
         jobId: null, jobIsTemp: true, jobRank: 1, salaryMult: 1,
-        dating: null, spouse: null, kids: [], seenPartnerIds: [], nextLoveBuff: 0,
+        dating: null, spouse: null, kids: [], houseId: 'studio', seenPartnerIds: [], nextLoveBuff: 0,
         cards: ['c13', 'c46'], bag: [], treasures: [],
         boosterActive: false, cloverBuff: false, promoBuff: false, shields: 0, treasureMapBonus: 0, portfolio: {},
         finished: false, finishRank: null
@@ -1445,6 +1588,23 @@
           window.Board3D?.focusFollow?.();
         }
         broadcastState();
+      } else if (data.type === 'BUY_HOUSE') {
+        const traderId = state.isOnline ? conn.peer : (data.playerId || conn.peer);
+        const p = state.players.find(x => x.id === traderId);
+        if (!p || state.phase !== 'turn_start' || currentPlayer()?.id !== p.id) {
+          if (conn.peer === myPeerId) showToast('내 턴 시작 시에만 집을 구매할 수 있어요!', 'warn');
+          return;
+        }
+        const res = buyHouse(p, data.houseId);
+        if (res.ok) {
+          broadcastFX('sound', { sound: 'fanfare' });
+          broadcastFX('confetti', { count: 70 });
+          broadcastFX('toast', { msg: `🏠 ${p.nickname}: ${res.msg}`, tone: 'success' });
+          renderHouseModal();
+          broadcastState();
+        } else {
+          if (conn.peer === myPeerId) showToast(res.msg, 'warn');
+        }
       } else if (data.type === 'FINALE_NEXT' && isHost) advanceFinaleStep();
     }
 
@@ -1460,7 +1620,7 @@
       else if (itemId === 'style_book') { const g = addStat(p, 'sense', 8); return `센스 +${g}!`; }
       else if (itemId === 'clover') { p.luck = clamp(p.luck + 15, 0, 100); p.cloverBuff = true; return `운세 +15 & 확률 +12%!`; }
       else if (itemId === 'gift_box') {
-        if (p.spouse) { p.spouse.affection = Math.min(100, p.spouse.affection + 30); const born = tryBirthChild(p); return `배우자 애정도 +30%!${born ? ' 👶 출산 (+300만·운세+2)!' : ''}`; }
+        if (p.spouse) { p.spouse.affection = Math.min(100, p.spouse.affection + 30); const born = tryBirthChild(p); const full = !born && (p.kids || []).length >= getMaxKids(p); return `배우자 애정도 +30%!${born ? ` 👶 [${born.name}] 출산 (+300만·운세+2)!` : (full ? ` (현재 집 자녀 정원 ${getMaxKids(p)}명 가득!)` : '')}`; }
         if (p.dating) { p.dating.affection = Math.min(100, p.dating.affection + 30); return `연인 애정도 +30%!`; }
         p.nextLoveBuff = 25; return `다음 만남 애정도 +25% 버프!`;
       } else if (itemId === 'promo_letter') { p.promoBuff = true; return `다음 취업/승진 +25% 버프!`; }
@@ -1501,12 +1661,15 @@
       return [120, 200, 320][k.stage] || 0;
     }
     function tryBirthChild(p) {
-      if (!p.spouse || p.spouse.affection < 100 || (p.kids || []).length >= 3) return null;
-      p.spouse.affection = 45; // reset so up to 3 kids can be born!
+      ensureHouseState();
+      const maxKids = getMaxKids(p);
+      if (!p.spouse || p.spouse.affection < 100 || (p.kids || []).length >= maxKids) return null;
+      p.spouse.affection = 45; // reset so kids can be born up to current house's maxKids!
       p.assets += 300;
       p.luck = clamp((p.luck || 50) + 2, 0, 100);
       const used = new Set((p.kids || []).map(k => k.name));
-      const nm = pickRandom(KID_NAMES.filter(n => !used.has(n))) || '아이';
+      const avail = KID_NAMES.filter(n => !used.has(n));
+      const nm = avail.length ? pickRandom(avail) : `드림${(p.kids || []).length + 1}`;
       const kid = { name: nm, stage: 0, turns: 0, salary: Math.round(600 + clamp((p.stats.intel + p.stats.health + p.stats.sense) * 15, 0, 600)) };
       p.kids.push(kid);
       broadcastFX('sound', { sound: 'lullaby' }); broadcastFX('confetti', { count: 100 });
@@ -1608,6 +1771,7 @@
         if (cur) window.Board3D?.applyEra?.(board.nodeMap[cur.pos]?.era || 'infant');
         window.Board3D?.syncCars?.();
         renderHUD(); renderEventModal();
+        const hm = $('house-modal'); if (hm && !hm.classList.contains('hidden')) renderHouseModal();
         const sm = $('stock-modal');
         if (state.phase === 'stock_window') {
           const viewer = getActiveStockTrader();
@@ -1641,10 +1805,14 @@
         const act = idx === state.turnIndex && state.phase !== 'finished';
         const div = document.createElement('div');
         div.className = `flex items-center gap-1.5 px-2 py-1 rounded-2xl border-2 shrink-0 transition ${act ? 'bg-white border-amber-400 shadow-lg' : 'bg-white/80 border-white shadow-sm'}`;
-        const kidTag = (p.kids || []).length > 0 ? ` · ${KID_STAGE_LABELS[p.kids[p.kids.length - 1].stage]}` : '';
+        const hMeta = getPlayerHouse(p);
+        const hTag = hMeta.tier > 0 ? ` 🏠${hMeta.tier}` : '';
+        const kidCount = (p.kids || []).length;
+        const kidTag = kidCount > 0 ? ` · 👶${kidCount}/${hMeta.maxKids}` : '';
+        const moneyCls = p.assets < 0 ? 'text-rose-600' : 'text-emerald-600';
         div.innerHTML = `<div class="w-8 h-8 rounded-full flex items-center justify-center text-lg border-2 border-white shadow" style="background:${getColor(p.colorId).hex}">${p.face}</div>
-          <div class="leading-tight"><div class="text-[11px] font-black text-slate-800 max-w-[90px] truncate">${p.isAI?'[AI] ':''}${p.nickname}${p.finished?' 🏁':''}</div>
-          <div class="text-[10px] font-extrabold text-emerald-600">${fmtMoney(p.assets)}${p.shields?` 🛡️${p.shields}`:''}${p.treasures?.length?` 💎${p.treasures.length}`:''}${kidTag}</div></div>`;
+          <div class="leading-tight"><div class="text-[11px] font-black text-slate-800 max-w-[95px] truncate">${p.isAI?'[AI] ':''}${p.nickname}${p.finished?' 🏁':''}</div>
+          <div class="text-[10px] font-extrabold text-slate-600"><span class="${moneyCls}">${fmtMoney(p.assets)}</span>${p.shields?` 🛡️${p.shields}`:''}${p.treasures?.length?` 💎${p.treasures.length}`:''}${hTag}${kidTag}</div></div>`;
         hp.appendChild(div);
       });
 
@@ -1653,7 +1821,7 @@
         const era = ERAS[board.nodeMap[cur.pos]?.era || 'infant'];
         $('hud-era-badge').textContent = era.name;
         $('hud-era-badge').className = `text-[11px] font-black px-2 py-0.5 rounded-full shrink-0 ${era.badge}`;
-        $('hud-progress-label').textContent = `${cur.pos} / ${board.goalId}칸`;
+        $('hud-progress-label').textContent = `${Math.min(board.nodes.length, cur.pos + 1).toLocaleString('ko-KR')} / ${board.nodes.length.toLocaleString('ko-KR')}칸`;
         $('turn-avatar').textContent = cur.face;
         $('turn-text').textContent = state.phase === 'finished' ? '모두 골인!' : (cur.finished ? `${cur.nickname} (보너스 룰렛!)` : `${cur.nickname}의 차례`);
       }
@@ -1899,7 +2067,8 @@
           p.spouse.affection = Math.min(100, p.spouse.affection + up);
           const born = tryBirthChild(p);
           if (!born) broadcastFX('sound', { sound: 'heart' });
-          state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'epic', icon: born ? '👶' : '💞', stamp: born ? '출산!' : '달달!', badge: '부부 데이트', title: born ? `축하! [${born.name}] 출산!` : `${sp?.name} 애정도 +${up}% (${p.spouse.affection}%)`, desc: born ? `출산 축하금 +300만 · 운세 +2! 아기 때부터 매 월급날 +120만 지원금, 어른 성장 시 +${fmtMoney(born.salary)}!` : `애정도가 100%에 도달하면 소중한 아이가 태어납니다.`, choices: [{ id: 'ok', label: '행복해!' }] };
+          const hNow = getPlayerHouse(p), kCnt = (p.kids || []).length, kFull = !born && p.spouse.affection >= 100 && kCnt >= hNow.maxKids;
+          state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'epic', icon: born ? '👶' : '💞', stamp: born ? '출산!' : (kFull ? '정원 가득!' : '달달!'), badge: `부부 데이트 (자녀 ${kCnt}/${hNow.maxKids}명)`, title: born ? `축하! [${born.name}] 출산!` : `${sp?.name} 애정도 +${up}% (${p.spouse.affection}%)`, desc: born ? `출산 축하금 +300만 · 운세 +2! 아기 때부터 매 월급날 +120만 지원금, 어른 성장 시 +${fmtMoney(born.salary)}!` : (kFull ? `현재 집(${hNow.name}) 최대 자녀 ${hNow.maxKids}명에 도달했어요! [🏠 집]에서 더 큰 집을 구매하면 추가 출산할 수 있어요.` : `애정도가 100%에 도달하면 소중한 아이가 태어납니다. (현재 집 최대 ${hNow.maxKids}명)`), choices: [{ id: 'ok', label: '행복해!' }] };
         } else if (p.dating) {
           const dt = PARTNERS.find(x => x.id === p.dating.partnerId);
           const up = 25 + Math.floor(Math.random() * 11);
@@ -1923,6 +2092,17 @@
         state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: tr.rarity, icon: tr.icon, stamp: tr.rLabel + '!', badge: '💎 보물 발견!', title: `${tr.name} 획득!`, desc: `예상 감정 범위: ${fmtMoney(tr.min)} ~ ${fmtMoney(tr.max)}\n최종 시상식 보물 감정에서 대박 역전을 노리세요!`, choices: [{ id: 'ok', label: '소중히 보관!' }] };
       } else if (node.type === 'chest') {
         state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'treasure_game', rarity: 'legend', icon: '🎁', badge: '보물상자 미니게임', title: '상자 1개를 고르세요!', desc: '현금과 미감정 보물이 숨어 있어요.', choices: [] };
+      } else if (node.type === 'penalty') {
+        if (p.shields > 0) {
+          p.shields--; broadcastFX('sound', { sound: 'fanfare' });
+          state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'rare', icon: '🛡️', stamp: '방어 성공!', badge: '황금 방패 발동', title: '벌칙 -500만 방어!', desc: `수호의 황금 방패로 벌칙(-500만)을 완벽하게 막았습니다. (남은 방패: ${p.shields})`, choices: [{ id: 'ok', label: '휴 살았다!' }] };
+        } else {
+          const penaltyAmt = 500;
+          p.assets -= penaltyAmt;
+          broadcastFX('sound', { sound: 'mishap' }); spawnFloatText(`-${fmtMoney(penaltyAmt)}`, '#ef4444');
+          const negTxt = p.assets < 0 ? `\n⚠️ 잔액이 부족해 마이너스(${fmtMoney(p.assets)})가 찍혔습니다!` : `\n현재 보유 현금: ${fmtMoney(p.assets)}`;
+          state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'danger', icon: '⚠️', stamp: '벌칙!', badge: '벌칙칸 (-500만)', title: `벌칙! -500만원 차감`, desc: `뒤로 이동 없이 현금 500만원이 차감되었습니다.${negTxt}`, choices: [{ id: 'ok', label: '아이고...' }] };
+        }
       } else if (node.type === 'gamble') {
         state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'gamble_game', rarity: 'legend', icon: '🌋', badge: '한방역전섬', title: '황금 잭팟 도전!', desc: '운세가 높을수록 대박 확률 UP! 최대 +4,000만 & 신화 보물!', choices: [{ id: 'g-spin', label: '🎰 도전하기!' }, { id: 'skip', label: '패스' }] };
       } else if (state.turn >= 2 && state.players.length >= 2 && ((node.type === 'luck' && Math.random() < 0.40) || (node.type === 'card' && Math.random() < 0.25) || (node.type === 'money_dn' && Math.random() < 0.25) || (node.type === 'money_up' && Math.random() < 0.18))) {
@@ -2312,7 +2492,7 @@
           p.assets += 1400; broadcastFX('sound', { sound: 'coin' });
           state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'rare', icon: '💰', stamp: '승리!', badge: '한방역전섬', title: '+1,400만 획득!', desc: '짭짤한 역전 수익!', choices: [{ id: 'ok', label: '좋아요!' }] };
         } else {
-          const loss = Math.min(p.assets, 1200); p.assets -= loss; broadcastFX('sound', { sound: 'mishap' });
+          const loss = Math.min(Math.max(0, p.assets), 1200); p.assets -= loss; broadcastFX('sound', { sound: 'mishap' });
           state.activeEvent = { id: 'ev-' + Date.now(), playerId: p.id, kind: 'simple', rarity: 'danger', icon: '💥', stamp: '함정!', badge: '한방역전섬', title: `-${fmtMoney(loss)} 손실!`, desc: '역전섬의 함정에 걸렸어요.', choices: [{ id: 'ok', label: '다음엔 꼭!' }] };
         }
         broadcastState(); return;
@@ -2383,10 +2563,11 @@
         if (p.stats.health === maxH) { statBonus += champBonus; awards.push('💪 강철 체력상'); }
         if (p.stats.sense === maxS) { statBonus += champBonus; awards.push('✨ 황금 센스상'); }
         const stockTotal = getStockPortfolioValue(p);
-        const totalStep1 = p.assets + stockTotal;
+        const houseVal = getPlayerHouse(p).price;
+        const totalStep1 = p.assets + stockTotal + houseVal;
         return {
           id: p.id, nickname: p.nickname, face: p.face, colorHex: getColor(p.colorId).hex,
-          baseAssets: p.assets, stockTotal, totalStep1, appraisedList, treasureTotal, statBonus, awards,
+          baseAssets: p.assets, stockTotal, houseVal, totalStep1, appraisedList, treasureTotal, statBonus, awards,
           stats: { ...p.stats }, totalStep2: totalStep1 + treasureTotal, totalStep3: totalStep1 + treasureTotal + statBonus
         };
       });
@@ -2457,7 +2638,7 @@
             <span class="text-3xl shrink-0">${medals[i]}</span>
             <div class="min-w-0">
               <div class="font-title text-lg sm:text-xl text-slate-800 flex items-center gap-1.5 flex-wrap">${e.face} ${e.nickname} ${badge} ${titleTag}</div>
-              <div class="text-[11px] font-bold text-slate-500">현금 ${fmtMoney(e.baseAssets)}${e.stockTotal?` + 주식 ${fmtMoney(e.stockTotal)}`:''}${step>=2?` + 보물 ${fmtMoney(e.treasureTotal)}`:''}${step===3?` + 상금 ${fmtMoney(e.statBonus)}`:''}</div>
+              <div class="text-[11px] font-bold text-slate-500">현금 ${fmtMoney(e.baseAssets)}${e.houseVal?` + 집 ${fmtMoney(e.houseVal)}`:''}${e.stockTotal?` + 주식 ${fmtMoney(e.stockTotal)}`:''}${step>=2?` + 보물 ${fmtMoney(e.treasureTotal)}`:''}${step===3?` + 상금 ${fmtMoney(e.statBonus)}`:''}</div>
             </div>
           </div>
           <div class="font-title text-xl sm:text-2xl text-amber-500 shrink-0">${fmtMoney(val)}</div>
@@ -2492,6 +2673,19 @@
         try {
           await new Promise(r => setTimeout(r, 650 / aiSpeedMult));
           if (state.phase !== 'turn_start' || currentPlayer()?.id !== cur.id) return;
+          // AI smartly upgrades house when surplus cash allows (wants more kids when married!)
+          ensureHouseState();
+          const curH = getPlayerHouse(cur);
+          const nextH = HOUSES.find(h => h.tier === curH.tier + 1);
+          if (nextH && !cur.finished) {
+            const cost = nextH.price - curH.price;
+            const wantMore = cur.spouse && (cur.kids || []).length >= curH.maxKids - 1;
+            const buffer = wantMore ? 600 : 2500;
+            if (cur.assets >= cost + buffer && Math.random() < (wantMore ? 0.85 : 0.35)) {
+              const hr = buyHouse(cur, nextH.id);
+              if (hr.ok) broadcastFX('toast', { msg: `🤖 ${cur.nickname} 집 구매: ${hr.msg}`, tone: 'success' });
+            }
+          }
           // AI smartly uses a bag item if helpful
           if (cur.bag.length > 0 && !cur.finished && Math.random() < 0.65) {
             const msg = applyItemEffect(cur, cur.bag.shift());
@@ -2527,7 +2721,7 @@
       $('btn-restore-save')?.addEventListener('click', () => {
         try {
           const d = JSON.parse(SafeStorage.get(SAVE_KEY));
-          if (d?.state) { state = d.state; state.isOnline = false; isHost = true; ensureStockState(); stockManualOpen = false; stockAutoOpenedTick = -1; board = buildBoard(state.course); window.Board3D?.rebuildBoard?.(); startWatchdog(); renderAll(); showToast('저장된 게임을 불러왔어요!', 'success'); }
+          if (d?.state) { state = d.state; state.isOnline = false; isHost = true; ensureStockState(); ensureHouseState(); stockManualOpen = false; stockAutoOpenedTick = -1; board = buildBoard(state.course); window.Board3D?.rebuildBoard?.(); startWatchdog(); renderAll(); showToast('저장된 게임을 불러왔어요!', 'success'); }
         } catch {}
       });
 
@@ -2594,12 +2788,15 @@
           if (!state.isOnline && !(state.stockPendingIds || []).length) $('stock-modal')?.classList.add('hidden');
         } else {
           stockManualOpen = false;
-          $('stock-modal')?.classList.add('hidden');
+          $('stock-modal')?.classList.add('hidden'); $('house-modal')?.classList.add('hidden');
         }
       };
       $('btn-open-stock')?.addEventListener('click', () => { stockManualOpen = true; renderStockModal(); $('stock-modal').classList.remove('hidden'); });
       $('btn-close-stock')?.addEventListener('click', closeStockAction);
       $('btn-stock-done')?.addEventListener('click', closeStockAction);
+
+      $('btn-open-house')?.addEventListener('click', () => { renderHouseModal(); $('house-modal').classList.remove('hidden'); });
+      $('btn-close-house')?.addEventListener('click', () => $('house-modal').classList.add('hidden'));
 
       $('btn-open-profile')?.addEventListener('click', () => {
         const p = state.players.find(x => x.id === (state.isOnline ? myPeerId : currentPlayer()?.id)) || currentPlayer();
@@ -2607,10 +2804,11 @@
         const j = findJob(p.jobId), sp = p.spouse ? PARTNERS.find(x => x.id === p.spouse.partnerId) : null;
         const dt = p.dating ? PARTNERS.find(x => x.id === p.dating.partnerId) : null;
         const need = state.course === 'lifetime' ? 2 : 1;
+        const hInfo = getPlayerHouse(p);
         const kidsHtml = (p.kids || []).map(k => `${KID_STAGE_LABELS[k.stage]} ${k.name} (+${fmtMoney(getChildPay(k))}${k.stage<3?`, ${k.turns}/${need}턴`:''})`).join(', ') || '없음';
         const trHtml = (p.treasures || []).map(t => `<span class="inline-block px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-black">${t.icon} ${t.name} (${fmtMoney(t.min)}~${fmtMoney(t.max)})</span>`).join(' ') || '아직 없음';
         $('profile-content').innerHTML = `
-          <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 mb-3 flex items-center justify-between"><div class="font-title text-xl text-slate-800">${p.face} ${p.nickname}</div><div class="font-black text-emerald-600">${fmtMoney(p.assets)}</div></div>
+          <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 mb-3 flex items-center justify-between"><div class="font-title text-xl text-slate-800">${p.face} ${p.nickname}</div><div class="font-black ${p.assets < 0 ? 'text-rose-600' : 'text-emerald-600'}">${fmtMoney(p.assets)}</div></div>
           <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold mb-3">
             <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">💡 지력 ${p.stats.intel}${p.talent==='intel'?' ⭐':''}</div>
             <div class="p-2 rounded-xl bg-rose-50 border border-rose-200">💪 체력 ${p.stats.health}${p.talent==='health'?' ⭐':''}</div>
@@ -2620,7 +2818,8 @@
             <div class="p-2.5 rounded-xl bg-white border">🌟 재능: ${{intel:'지력',health:'체력',sense:'센스'}[p.talent]||'미정'} · 🍀 운세: ${p.luck} · 🛡️ 방패: ${p.shields||0}</div>
             <div class="p-2.5 rounded-xl bg-white border">💼 직업: ${j?`${j.icon} ${j.name} (${RANK_NAMES[p.jobRank-1]})`:'미정'}${(p.salaryMult||1)!==1?` · 월급 ${Math.round((p.salaryMult||1)*100)}%`:''}</div>
             <div class="p-2.5 rounded-xl bg-white border">💖 인연: ${sp?`결혼 ${sp.name}(${sp.role}, ${p.spouse.affection}%)`:(dt?`연애 ${dt.name}(${dt.role}, ${p.dating.affection}%)`:'솔로')}</div>
-            <div class="p-2.5 rounded-xl bg-white border">👶 자녀: ${kidsHtml}</div>
+            <div class="p-2.5 rounded-xl bg-white border">🏠 집: ${hInfo.icon} ${hInfo.name} (${hInfo.price ? fmtMoney(hInfo.price) : '무료'} · 자녀 ${(p.kids||[]).length}/${hInfo.maxKids}명)</div>
+            <div class="p-2.5 rounded-xl bg-white border">👶 자녀 (${(p.kids||[]).length}/${hInfo.maxKids}명): ${kidsHtml}</div>
             <div class="p-2.5 rounded-xl bg-white border">📈 주식 평가액: ${fmtMoney(getStockPortfolioValue(p))}</div>
             <div class="p-2.5 rounded-xl bg-white border">💎 보물 (${p.treasures.length}개):<div class="flex flex-wrap gap-1 mt-1">${trHtml}</div></div>
           </div>`;
@@ -2642,16 +2841,16 @@
         if (!isHost) return;
         state.players = state.players.map(p => createPlayer(p.id, p.nickname, p.romancePref, p.colorId, p.face, p.hat, p.isAI, p.aiTrait));
         state.turn = 1; state.turnIndex = 0; state.finishOrder = []; state.activeEvent = null; state.finaleData = null; state.finaleStep = 0; state.stocks = createInitialStocks(); state.stockNews = '장 개장 대기! 모두의 턴이 2바퀴 돌 때마다 주가 변동·거래가 열립니다.'; state.stockTick = 0; state.stockRoundsDone = 0; state.stockPendingIds = []; stockManualOpen = false; stockAutoOpenedTick = -1; $('stock-modal')?.classList.add('hidden'); state.phase = 'turn_start';
-        $('finale-modal').classList.add('hidden'); window.Board3D?.setCamera?.('follow'); broadcastState();
+        $('house-modal')?.classList.add('hidden'); $('finale-modal').classList.add('hidden'); window.Board3D?.setCamera?.('follow'); broadcastState();
       });
       $('btn-back-lobby')?.addEventListener('click', () => {
-        clearTurnWatchdog(); destroyPeer(); $('finale-modal').classList.add('hidden'); $('stock-modal')?.classList.add('hidden'); stockManualOpen = false; stockAutoOpenedTick = -1;
+        clearTurnWatchdog(); destroyPeer(); $('finale-modal').classList.add('hidden'); $('stock-modal')?.classList.add('hidden'); $('house-modal')?.classList.add('hidden'); stockManualOpen = false; stockAutoOpenedTick = -1;
         state.mode = 'lobby'; $('lobby-room').classList.add('hidden'); $('lobby-home').classList.remove('hidden'); renderAll();
       });
 
       window.addEventListener('keydown', e => {
         if (state.mode !== 'playing') return;
-        if (!$('stock-modal').classList.contains('hidden') || state.phase === 'stock_window') return;
+        if (!$('stock-modal').classList.contains('hidden') || !$('house-modal').classList.contains('hidden') || state.phase === 'stock_window') return;
         if (e.code === 'Space') { e.preventDefault(); if (!$('roulette-modal').classList.contains('hidden')) spinRoulette(); else if (isMyTurn() && state.phase === 'turn_start') openRoulette(null); }
         else if (e.key === 'm' || e.key === 'M') window.Board3D?.setCamera?.('overview');
         else if (['1','2','3','4'].includes(e.key) && isMyTurn() && state.phase === 'turn_start' && currentPlayer()?.cards[+e.key-1]) openRoulette(+e.key-1);
@@ -2687,47 +2886,48 @@
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x7dd3fc);
-      scene.fog = new THREE.FogExp2(0xbae6fd, 0.0022);
+      scene.fog = new THREE.FogExp2(0xbae6fd, 0.0014);
 
-      // Sharp depth buffer across doubled ~340-tile diorama
-      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 1.5, 950);
-      camera.position.set(0, 110, 165);
+      // Sharp depth buffer across 1,000-tile diorama
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 1.8, 1450);
+      camera.position.set(0, 195, 285);
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.dampingFactor = 0.07;
-      controls.maxPolarAngle = Math.PI / 2.15; controls.minDistance = 14; controls.maxDistance = 360;
+      controls.maxPolarAngle = Math.PI / 2.15; controls.minDistance = 14; controls.maxDistance = 560;
 
       let userDragging = false, camMode = 'overview', camSwooping = false, lobbyAngle = 0;
-      const camTargetPos = new THREE.Vector3(0, 110, 165);
-      const camTargetLook = new THREE.Vector3(0, 0, -4);
+      const camTargetPos = new THREE.Vector3(0, 195, 285);
+      const camTargetLook = new THREE.Vector3(0, 0, -10);
       controls.addEventListener('start', () => { userDragging = true; camMode = 'free'; });
       controls.addEventListener('end', () => { userDragging = false; });
 
       scene.add(new THREE.HemisphereLight(0xffffff, 0x4ade80, 0.95));
       const sunLight = new THREE.DirectionalLight(0xfff7e6, 1.2);
-      sunLight.position.set(90, 150, 80); sunLight.castShadow = true;
+      sunLight.position.set(140, 220, 130); sunLight.castShadow = true;
       sunLight.shadow.mapSize.set(2048, 2048);
       sunLight.shadow.bias = -0.0008; sunLight.shadow.normalBias = 0.07;
-      sunLight.shadow.camera.left = -160; sunLight.shadow.camera.right = 160;
-      sunLight.shadow.camera.top = 140; sunLight.shadow.camera.bottom = -140;
-      sunLight.shadow.camera.near = 20; sunLight.shadow.camera.far = 420;
+      sunLight.shadow.camera.left = -265; sunLight.shadow.camera.right = 265;
+      sunLight.shadow.camera.top = 240; sunLight.shadow.camera.bottom = -240;
+      sunLight.shadow.camera.near = 20; sunLight.shadow.camera.far = 650;
       scene.add(sunLight);
 
       // Ocean strictly at y = -2.4
       const waterMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(650, 520),
+        new THREE.PlaneGeometry(980, 820),
         new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.9, side: THREE.FrontSide })
       );
       waterMesh.rotation.x = -Math.PI / 2; waterMesh.position.y = -2.4; scene.add(waterMesh);
 
-      // 6 Spacious sculpted island bases (top strictly at y = 0.0)
+      // Spacious sculpted island bases matching original toy palette (top strictly at y = 0.0)
       [
-        { x: -78, z: 46, r: 30, col: 0xf9a8d4 }, { x: -25, z: 48, r: 34, col: 0x86efac },
-        { x: 46, z: 30, r: 44, col: 0x67e8f9 },  { x: 46, z: -40, r: 46, col: 0xfde047 },
-        { x: -48, z: -26, r: 36, col: 0xfdba74 }, { x: -52, z: -68, r: 30, col: 0x6b21a8 }
+        { x: -156, z:  92, r:  67, col: 0xf9a8d4 }, { x:  -48, z: 100, r:  73, col: 0x86efac },
+        { x:   84, z:  68, r:  95, col: 0x67e8f9 }, { x:  174, z:  -2, r:  62, col: 0x5eead4 },
+        { x:   76, z: -96, r: 101, col: 0xfde047 }, { x:  -98, z: -46, r:  90, col: 0xfdba74 },
+        { x:  -96, z:-132, r:  81, col: 0x6b21a8 }
       ].forEach(d => {
         const base = new THREE.Mesh(
-          new THREE.CylinderGeometry(d.r, d.r * 1.08, 2.5, 32),
+          new THREE.CylinderGeometry(d.r, d.r * 1.07, 2.5, 40),
           new THREE.MeshStandardMaterial({ color: d.col, roughness: 0.78, side: THREE.FrontSide })
         );
         base.position.set(d.x, -1.25, d.z); base.receiveShadow = true; scene.add(base);
@@ -2737,13 +2937,13 @@
       const cMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
       for (let i = 0; i < 16; i++) {
         const g = new THREE.Group(), a = (i / 16) * Math.PI * 2;
-        g.position.set(Math.cos(a) * 135, 24 + (i % 3) * 6, Math.sin(a) * 100);
-        for (let j = 0; j < 3; j++) { const s = new THREE.Mesh(new THREE.SphereGeometry(5.5 - j * 0.6, 10, 10), cMat); s.position.x = j * 4.5 - 4.5; g.add(s); }
-        clouds.push({ mesh: g, angle: a, spd: 0.00035 }); scene.add(g);
+        g.position.set(Math.cos(a) * 245, 32 + (i % 3) * 8, Math.sin(a) * 185);
+        for (let j = 0; j < 3; j++) { const s = new THREE.Mesh(new THREE.SphereGeometry(7.2 - j * 0.8, 10, 10), cMat); s.position.x = j * 5.8 - 5.8; g.add(s); }
+        clouds.push({ mesh: g, angle: a, spd: 0.00028 }); scene.add(g);
       }
       [0xff6b6b, 0xffd43b, 0xa78bfa, 0x2dd4bf, 0xf472b6].forEach((col, i) => {
-        const bg = new THREE.Group(), bulb = new THREE.Mesh(new THREE.SphereGeometry(4.5, 16, 16), new THREE.MeshStandardMaterial({ color: col }));
-        bulb.scale.y = 1.2; bg.add(bulb); bg.position.set(-80 + i * 42, 34 + (i % 2) * 8, -48 + (i % 2) * 56);
+        const bg = new THREE.Group(), bulb = new THREE.Mesh(new THREE.SphereGeometry(6.0, 16, 16), new THREE.MeshStandardMaterial({ color: col }));
+        bulb.scale.y = 1.2; bg.add(bulb); bg.position.set(-160 + i * 82, 46 + (i % 2) * 12, -90 + (i % 2) * 110);
         balloons.push({ mesh: bg, baseY: bg.position.y, ph: i * 1.4 }); scene.add(bg);
       });
 
@@ -2757,14 +2957,20 @@
       scene.add(boardGroup); scene.add(carsGroup); scene.add(fxGroup);
       let beam = null, particles = [];
 
-      // Cached tile textures & shared geometries for 60fps with ~340 tiles
+      // Cached tile textures & shared geometries for silky 60fps with 1,000 InstancedMesh tiles
       const texCache = new Map();
-      const cylGeoNormal = new THREE.CylinderGeometry(1.1, 1.15, 0.48, 20);
-      const cylGeoBig = new THREE.CylinderGeometry(1.3, 1.35, 0.48, 20);
-      const torusGeoNormal = new THREE.TorusGeometry(1.1, 0.07, 8, 20);
-      const torusGeoBig = new THREE.TorusGeometry(1.3, 0.07, 8, 20);
-      const plateGeoNormal = new THREE.CircleGeometry(1.06, 20);
-      const plateGeoBig = new THREE.CircleGeometry(1.25, 20);
+      const cylGeoNormal = new THREE.CylinderGeometry(1.1, 1.15, 0.48, 18);
+      const cylGeoBig = new THREE.CylinderGeometry(1.3, 1.35, 0.48, 18);
+      const torusGeoNormal = new THREE.TorusGeometry(1.1, 0.07, 7, 18);
+      const torusGeoBig = new THREE.TorusGeometry(1.3, 0.07, 7, 18);
+      const plateGeoNormal = new THREE.CircleGeometry(1.06, 18);
+      const plateGeoBig = new THREE.CircleGeometry(1.25, 18);
+      const roadSegGeo = new THREE.CylinderGeometry(0.18, 0.18, 1, 6);
+      const cylInstMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, side: THREE.FrontSide });
+      const torusInstMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, side: THREE.FrontSide });
+      const roadMat = new THREE.MeshStandardMaterial({ color: 0xfff8e7, roughness: 0.6, side: THREE.FrontSide });
+      const gamMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0x7e22ce, emissiveIntensity: 0.25, side: THREE.FrontSide });
+      const plateMatCache = new Map();
 
       function getTileTex(type) {
         if (texCache.has(type)) return texCache.get(type);
@@ -2784,33 +2990,88 @@
       function rebuildBoard() {
         clearGroup(boardGroup);
         const board = app.getBoard();
-        const roadMat = new THREE.MeshStandardMaterial({ color: 0xfff8e7, roughness: 0.6, side: THREE.FrontSide });
-        const gamMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0x7e22ce, emissiveIntensity: 0.25, side: THREE.FrontSide });
+        const dummy = new THREE.Object3D();
+        const upVec = new THREE.Vector3(0, 1, 0);
+        const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vDir = new THREE.Vector3(), vMid = new THREE.Vector3();
+        const tmpCol = new THREE.Color();
 
+        // 1. Instanced road segments (2 draw calls for ALL ~1,000+ roads!)
+        const roadNorm = [], roadGam = [];
         board.nodes.forEach(n => {
           n.next.forEach(nid => {
             const t = board.nodeMap[nid]; if (!t) return;
-            const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(n.x, 0.24, n.z), new THREE.Vector3((n.x+t.x)/2, 0.24, (n.z+t.z)/2), new THREE.Vector3(t.x, 0.24, t.z));
-            const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 6, 0.18, 6, false), n.type === 'gamble' ? gamMat : roadMat);
-            tube.receiveShadow = true; boardGroup.add(tube);
+            (n.type === 'gamble' ? roadGam : roadNorm).push([n, t]);
           });
         });
+        [[roadNorm, roadMat], [roadGam, gamMat]].forEach(([segs, mat]) => {
+          if (!segs.length) return;
+          const im = new THREE.InstancedMesh(roadSegGeo, mat, segs.length);
+          segs.forEach(([n, t], i) => {
+            vA.set(n.x, 0.24, n.z); vB.set(t.x, 0.24, t.z);
+            vDir.subVectors(vB, vA); const len = vDir.length() || 0.01;
+            vMid.addVectors(vA, vB).multiplyScalar(0.5);
+            dummy.position.copy(vMid);
+            dummy.quaternion.setFromUnitVectors(upVec, vDir.normalize());
+            dummy.scale.set(1, len, 1);
+            dummy.updateMatrix();
+            im.setMatrixAt(i, dummy.matrix);
+          });
+          im.instanceMatrix.needsUpdate = true; im.receiveShadow = true;
+          boardGroup.add(im);
+        });
+
+        // 2. Instanced tile cylinders & torus rims + per-type InstancedMesh textured plates (exact original look!)
+        const normalNodes = [], bigNodes = [], plateGroups = new Map();
         board.nodes.forEach(n => {
-          const m = app.TILE_META[n.type] || app.TILE_META.stat;
           const big = n.type === 'start' || n.type === 'goal' || n.type === 'branch';
-          const cyl = new THREE.Mesh(big ? cylGeoBig : cylGeoNormal, new THREE.MeshStandardMaterial({ color: m.rim, roughness: 0.35, side: THREE.FrontSide }));
-          cyl.position.set(n.x, 0.66, n.z); cyl.receiveShadow = true; cyl.castShadow = true; boardGroup.add(cyl);
+          (big ? bigNodes : normalNodes).push(n);
+          const pk = `${big ? '1' : '0'}:${n.type}`;
+          let arr = plateGroups.get(pk); if (!arr) { arr = { big, type: n.type, nodes: [] }; plateGroups.set(pk, arr); }
+          arr.nodes.push(n);
+        });
 
-          const torus = new THREE.Mesh(big ? torusGeoBig : torusGeoNormal, new THREE.MeshStandardMaterial({ color: m.bg, roughness: 0.28, side: THREE.FrontSide }));
-          torus.rotation.x = Math.PI / 2; torus.position.set(n.x, 0.90, n.z); boardGroup.add(torus);
+        [[normalNodes, cylGeoNormal, torusGeoNormal], [bigNodes, cylGeoBig, torusGeoBig]].forEach(([list, cGeo, tGeo]) => {
+          if (!list.length) return;
+          const cInst = new THREE.InstancedMesh(cGeo, cylInstMat, list.length);
+          const tInst = new THREE.InstancedMesh(tGeo, torusInstMat, list.length);
+          list.forEach((n, i) => {
+            const m = app.TILE_META[n.type] || app.TILE_META.stat;
+            dummy.scale.set(1, 1, 1);
+            dummy.rotation.set(0, 0, 0); dummy.position.set(n.x, 0.66, n.z); dummy.updateMatrix();
+            cInst.setMatrixAt(i, dummy.matrix); cInst.setColorAt(i, tmpCol.set(m.rim));
+            dummy.rotation.set(Math.PI / 2, 0, 0); dummy.position.set(n.x, 0.90, n.z); dummy.updateMatrix();
+            tInst.setMatrixAt(i, dummy.matrix); tInst.setColorAt(i, tmpCol.set(m.bg));
+          });
+          cInst.instanceMatrix.needsUpdate = true; if (cInst.instanceColor) cInst.instanceColor.needsUpdate = true;
+          tInst.instanceMatrix.needsUpdate = true; if (tInst.instanceColor) tInst.instanceColor.needsUpdate = true;
+          cInst.receiveShadow = true; cInst.castShadow = true;
+          boardGroup.add(cInst); boardGroup.add(tInst);
+        });
 
-          const plate = new THREE.Mesh(big ? plateGeoBig : plateGeoNormal, new THREE.MeshStandardMaterial({
-            map: getTileTex(n.type), roughness: 0.25, side: THREE.FrontSide,
-            polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
-          }));
-          plate.rotation.x = -Math.PI / 2; plate.position.set(n.x, 0.97, n.z);
-          plate.castShadow = false; plate.receiveShadow = false; boardGroup.add(plate);
+        plateGroups.forEach(pg => {
+          let pMat = plateMatCache.get(pg.type);
+          if (!pMat) {
+            pMat = new THREE.MeshStandardMaterial({
+              map: getTileTex(pg.type), roughness: 0.25, side: THREE.FrontSide,
+              polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+            });
+            plateMatCache.set(pg.type, pMat);
+          }
+          const pInst = new THREE.InstancedMesh(pg.big ? plateGeoBig : plateGeoNormal, pMat, pg.nodes.length);
+          pg.nodes.forEach((n, i) => {
+            dummy.scale.set(1, 1, 1);
+            dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.position.set(n.x, 0.97, n.z); dummy.updateMatrix();
+            pInst.setMatrixAt(i, dummy.matrix);
+          });
+          pInst.instanceMatrix.needsUpdate = true;
+          pInst.castShadow = false; pInst.receiveShadow = false;
+          boardGroup.add(pInst);
+        });
 
+        // 3. Landmark Castle & Branch Arches (identical design)
+        const archGeo = new THREE.TorusGeometry(2.1, 0.18, 8, 18, Math.PI);
+        const archMat = new THREE.MeshStandardMaterial({ color: 0xf0abfc, emissive: 0xa21caf, emissiveIntensity: 0.35, side: THREE.FrontSide });
+        board.nodes.forEach(n => {
           if (n.type === 'goal') {
             const castle = new THREE.Group(); castle.position.set(n.x, 0, n.z - 6);
             const body = new THREE.Mesh(new THREE.BoxGeometry(7, 5.5, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.FrontSide }));
@@ -2824,7 +3085,7 @@
             boardGroup.add(castle);
           }
           if (n.type === 'branch') {
-            const arch = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.18, 8, 18, Math.PI), new THREE.MeshStandardMaterial({ color: 0xf0abfc, emissive: 0xa21caf, emissiveIntensity: 0.35, side: THREE.FrontSide }));
+            const arch = new THREE.Mesh(archGeo, archMat);
             arch.position.set(n.x, 1.0, n.z); boardGroup.add(arch);
           }
         });
@@ -2847,10 +3108,28 @@
             const peg = new THREE.Mesh(new THREE.SphereGeometry(0.35,8,8), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
             peg.position.set(p.spouse ? -0.3 : 0, 1.0, 0.1); car.add(peg);
             if (p.spouse) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.33,8,8), new THREE.MeshStandardMaterial({ color: 0xf472b6 })); sp.position.set(0.32, 1.0, 0.1); car.add(sp); }
-            (p.kids || []).slice(0, 3).forEach((k, ki) => {
-              const sz = k.stage===3?0.28:(k.stage===2?0.23:(k.stage===1?0.19:0.15));
-              const ch = new THREE.Mesh(new THREE.SphereGeometry(sz,8,8), new THREE.MeshStandardMaterial({ color: [0x38bdf8,0x4ade80,0xfbbf24][ki] }));
-              ch.position.set((ki - ((p.kids.length-1)/2)) * 0.42, 0.9 + sz * 0.4, -0.72); car.add(ch);
+            const kidList = p.kids || [];
+            const kidCols = [0x38bdf8, 0x4ade80, 0xfbbf24, 0xf472b6, 0xa78bfa, 0xfb923c, 0x2dd4bf];
+            if (kidList.length > 3) {
+              // Subtle rear extension deck for big families (keeps original car look!)
+              const rows = Math.ceil(Math.min(kidList.length, 15) / 5);
+              const extLen = 0.55 * rows;
+              const deck = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.34, extLen), new THREE.MeshStandardMaterial({ color: col.three, roughness: 0.3 }));
+              deck.position.set(0, 0.38, -1.05 - extLen * 0.45); car.add(deck);
+            }
+            kidList.slice(0, 15).forEach((k, ki) => {
+              const sz = kidList.length <= 3
+                ? (k.stage===3?0.28:(k.stage===2?0.23:(k.stage===1?0.19:0.15)))
+                : (k.stage===3?0.19:(k.stage===2?0.16:(k.stage===1?0.14:0.12)));
+              const ch = new THREE.Mesh(new THREE.SphereGeometry(sz,8,8), new THREE.MeshStandardMaterial({ color: kidCols[ki % kidCols.length] }));
+              if (kidList.length <= 3) {
+                ch.position.set((ki - ((kidList.length - 1) / 2)) * 0.42, 0.9 + sz * 0.4, -0.72);
+              } else {
+                const row = Math.floor(ki / 5), colIdx = ki % 5;
+                const rowCount = Math.min(5, kidList.length - row * 5);
+                ch.position.set((colIdx - ((rowCount - 1) / 2)) * 0.34, 0.72 + sz * 0.5, -0.72 - row * 0.48);
+              }
+              car.add(ch);
             });
             car.position.set(node.x + (i - (list.length - 1) / 2) * 1.1, 0.94, node.z);
             if (node.next.length > 0 && board.nodeMap[node.next[0]]) car.lookAt(board.nodeMap[node.next[0]].x, 0.94, board.nodeMap[node.next[0]].z);
@@ -2882,8 +3161,8 @@
         },
         setCamera(mode) {
           camMode = mode;
-          if (mode === 'overview') { camTargetPos.set(0, 125, 175); camTargetLook.set(0, 0, -6); camSwooping = true; }
-          else if (mode === 'gamble') { camTargetPos.set(-52, 42, -16); camTargetLook.set(-52, 1, -68); camSwooping = true; }
+          if (mode === 'overview') { camTargetPos.set(0, 215, 305); camTargetLook.set(0, 0, -10); camSwooping = true; }
+          else if (mode === 'gamble') { camTargetPos.set(-96, 86, -32); camTargetLook.set(-96, 1, -132); camSwooping = true; }
           else if (mode === 'follow') focusFollow();
         }
       };
@@ -2899,14 +3178,14 @@
         requestAnimationFrame(animate);
         const t = performance.now() * 0.001, st = app.getState();
         waterMesh.position.y = -2.4 + Math.sin(t * 1.2) * 0.14;
-        clouds.forEach(c => { c.angle += c.spd; c.mesh.position.x = Math.cos(c.angle)*135; c.mesh.position.z = Math.sin(c.angle)*100; });
+        clouds.forEach(c => { c.angle += c.spd; c.mesh.position.x = Math.cos(c.angle)*245; c.mesh.position.z = Math.sin(c.angle)*185; });
         balloons.forEach(b => { b.mesh.position.y = b.baseY + Math.sin(t * 0.8 + b.ph) * 1.6; });
         const cur = app.getCurrentPlayer(), n = cur ? app.getBoard().nodeMap[cur.pos] : null;
         if (n && st.mode === 'playing') { activeRing.visible = true; activeRing.position.set(n.x, 1.02, n.z); const s = 1 + Math.sin(t*4.5)*0.12; activeRing.scale.set(s, s, 1); }
         else activeRing.visible = false;
         if (beam) { beam.userData.life--; beam.material.opacity = Math.max(0, (beam.userData.life/60)*0.45); if (beam.userData.life<=0) { fxGroup.remove(beam); beam = null; } }
         particles = particles.filter(p => { p.userData.life--; p.position.x+=p.userData.vx; p.position.y+=p.userData.vy; p.position.z+=p.userData.vz; p.userData.vy-=0.01; if(p.userData.life<=0){fxGroup.remove(p);return false;} return true; });
-        if (st.mode === 'lobby') { lobbyAngle += 0.0012; camera.position.set(Math.cos(lobbyAngle)*145, 92, Math.sin(lobbyAngle)*145); controls.target.set(0,0,-4); }
+        if (st.mode === 'lobby') { lobbyAngle += 0.0010; camera.position.set(Math.cos(lobbyAngle)*255, 155, Math.sin(lobbyAngle)*255); controls.target.set(0,0,-10); }
         else if (camSwooping && !userDragging) { camera.position.lerp(camTargetPos, 0.08); controls.target.lerp(camTargetLook, 0.08); if (camera.position.distanceTo(camTargetPos) < 0.5) camSwooping = false; }
         controls.update(); renderer.render(scene, camera);
       })();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>드림 라이프 3D: 평생 에디션 v6</title>
+  <title>드림 라이프 3D: 평생 에디션 v8</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="importmap">
   {
@@ -146,13 +146,13 @@
       <div class="text-center mb-3 sm:mb-4 pointer-events-none">
         <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/92 border-2 border-white shadow-md mb-1.5">
           <span class="text-base">🌐</span>
-          <span class="text-xs font-extrabold text-sky-600">GitHub Pages · Zero-Server P2P 온라인 · 1,000칸 초대형 3D 보드게임</span>
+          <span class="text-xs font-extrabold text-sky-600">GitHub Pages · Zero-Server P2P 온라인 · 800칸 초대형 3D 보드게임</span>
         </div>
         <h1 class="font-title text-4xl sm:text-6xl text-white drop-shadow-[0_5px_0_rgba(15,23,42,0.28)]">
           <span class="text-[#ff6b6b]">드</span><span class="text-[#ffa94d]">림</span>
           <span class="text-[#38bdf8]">라</span><span class="text-[#2dd4bf]">이</span><span class="text-[#a78bfa]">프</span>
           <span class="text-2xl sm:text-4xl text-yellow-300 ml-1">3D</span>
-          <span class="block sm:inline text-lg sm:text-2xl text-white/95 sm:ml-2">평생 에디션 v3</span>
+          <span class="block sm:inline text-lg sm:text-2xl text-white/95 sm:ml-2">평생 에디션 v8</span>
         </h1>
       </div>
 
@@ -240,12 +240,12 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="grid grid-cols-4 gap-1.5 flex-1 text-center text-[10px] font-bold text-slate-600">
-              <div class="bg-white/85 rounded-xl p-1.5 border border-white">🗺️ 1,000칸</div>
+              <div class="bg-white/85 rounded-xl p-1.5 border border-white">🗺️ 800칸</div>
               <div class="bg-white/85 rounded-xl p-1.5 border border-white">🛍️ 상점·가방</div>
               <div class="bg-white/85 rounded-xl p-1.5 border border-white">💎 보물감정</div>
               <div class="bg-white/85 rounded-xl p-1.5 border border-white">🏆 역전시상</div>
             </div>
-            <button id="btn-restore-save" type="button" class="hidden btn-toy btn-lemon px-3 text-xs min-h-[38px]">💾 저장 불러오기</button>
+            <button id="btn-restore-save" type="button" class="btn-toy btn-lemon px-3 text-xs min-h-[38px]">💾 저장/이어하기</button>
           </div>
         </div>
       </div>
@@ -276,12 +276,17 @@
           <button id="btn-retry-online-room" type="button" class="btn-toy btn-sky px-3 text-xs min-h-[34px]">🔄 온라인 재연결 시도</button>
         </div>
 
+        <div id="room-resume-banner" class="hidden mb-3 p-2.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
+          <span id="room-resume-msg">💾 저장된 게임 이어하기 대기 중</span>
+          <span class="text-[11px] font-extrabold text-emerald-700">호스트는 미접속/AI 좌석을 눌러 내 좌석을 변경할 수 있어요</span>
+        </div>
+
         <div id="room-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 mb-4"></div>
 
         <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 bg-slate-50/90 p-3 rounded-2xl border-2 border-slate-100">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-extrabold text-slate-500">코스</span>
-            <button type="button" data-course="lifetime" class="course-btn btn-toy btn-lemon px-3 text-xs min-h-[40px]">🌟 평생 (1,000칸)</button>
+            <button type="button" data-course="lifetime" class="course-btn btn-toy btn-lemon px-3 text-xs min-h-[40px]">🌟 평생 (800칸)</button>
             <button type="button" data-course="short" class="course-btn btn-toy btn-white px-3 text-xs min-h-[40px]">⚡ 단축 (~195칸)</button>
             <button id="btn-ai-speed" type="button" class="btn-toy btn-white px-3 text-xs min-h-[40px]">AI 속도: 1x</button>
           </div>
@@ -325,7 +330,7 @@
         <div class="relative flex-1 h-2.5 rounded-full bg-gradient-to-r from-pink-200 via-sky-300 via-emerald-300 via-amber-300 to-purple-400">
           <div id="timeline-markers" class="absolute inset-0"></div>
         </div>
-        <span id="hud-progress-label" class="text-[11px] font-black text-slate-600 shrink-0">1 / 1,000칸</span>
+        <span id="hud-progress-label" class="text-[11px] font-black text-slate-600 shrink-0">1 / 800칸</span>
       </div>
     </div>
 
@@ -472,6 +477,26 @@
     </div>
   </div>
 
+  <div id="save-modal" class="hidden fixed inset-0 z-[58] bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel p-5 w-full max-w-md animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-title text-2xl text-slate-800">💾 저장 관리 & 이어하기</h3>
+        <button id="btn-close-save" type="button" class="btn-toy btn-white px-3 text-xs min-h-[36px]">닫기</button>
+      </div>
+      <div id="save-info-box" class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-slate-700 mb-3 leading-relaxed">
+        저장 데이터를 확인하는 중...
+      </div>
+      <div class="space-y-2">
+        <button id="btn-save-load-local" type="button" class="btn-toy btn-mint w-full py-2.5 text-sm">🤖 로컬·AI로 이어하기</button>
+        <button id="btn-save-load-online" type="button" class="btn-toy btn-sky w-full py-2.5 text-sm">🌐 온라인 방으로 이어하기</button>
+        <button id="btn-save-export-json" type="button" class="btn-toy btn-white w-full py-2.5 text-sm">📤 현재 저장을 JSON 파일로 저장</button>
+        <button id="btn-save-import-json" type="button" class="btn-toy btn-lemon w-full py-2.5 text-sm">📥 JSON 저장 파일 불러오기</button>
+        <input id="input-import-save" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+      <p class="mt-2.5 text-[11px] font-bold text-slate-500">※ 이전 v7(700칸)·v6(1,000칸) 저장 파일도 자동으로 800칸 위치로 보정되어 이어할 수 있어요.</p>
+    </div>
+  </div>
+
   <div id="legend-modal" class="hidden fixed inset-0 z-[55] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-panel p-5 w-full max-w-md animate-pop">
       <div class="flex items-center justify-between mb-3">
@@ -479,11 +504,12 @@
         <button id="btn-close-legend" type="button" class="btn-toy btn-white px-3 text-xs min-h-[36px]">닫기</button>
       </div>
       <div class="space-y-2 text-xs font-bold text-slate-700">
-        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">🗺️ <b>초대형 코스</b>: 평생 모드 1,000칸 / 단축 모드 ~195칸!</div>
+        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">🗺️ <b>초대형 코스</b>: 평생 모드 800칸 / 단축 모드 ~195칸!</div>
         <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">🛍️ <b>상점 & 가방</b>: 10종 아이템 구매 후 내 턴 룰렛 전에 사용!</div>
         <div class="p-2.5 rounded-xl bg-pink-50 border border-pink-200">💖 <b>20명 인연 & 빠른 육아</b>: 평생 6턴/단축 3턴 만에 자녀가 어른으로 성장!</div>
         <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">💼 <b>커리어 승진</b>: 이미 정규직이 있으면 강제 이직 없이 승진 심사!</div>
         <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">🏠 <b>집 & 다자녀</b>: 더 비싼 집을 사면 최대 15명까지 출산! (벌칙칸은 무조건 -500만 · 마이너스 허용)</div>
+        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">📈 <b>예고 뉴스 주식장</b>: 2바퀴 대기 후 [뉴스 예고(가격 미변동) ↔ 매수·매도 창]이 번갈아 진행!</div>
         <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">💎 <b>보물 감정 & 역전 시상식</b>: 최종 감정가 + 집·주식 가치 + 지력·체력·센스 1위 보너스!</div>
       </div>
     </div>
@@ -541,7 +567,11 @@
       set(k, v) { try { window.localStorage.setItem(k, v); } catch { memStore.set(k, String(v)); } },
       remove(k) { try { window.localStorage.removeItem(k); } catch { memStore.delete(k); } }
     };
-    const SAVE_KEY = 'dreamlife3d_v3_save';
+    const SAVE_KEY = 'dreamlife3d_v8_save';
+    const LEGACY_SAVE_KEYS = ['dreamlife3d_v7_save', 'dreamlife3d_v3_save'];
+    const LEGACY_SAVE_KEY = 'dreamlife3d_v7_save';
+    const BOARD_VERSION = 8;
+    const LIFETIME_LENGTH = 800;
     const PROFILE_KEY = 'dreamlife3d_v3_profile';
 
     /* --- 2. Web Audio SFX & BGM --- */
@@ -836,20 +866,20 @@
       const reqs = ['intel', 'health', 'sense'].filter(k => (job.req[k] || 0) > 0);
       if (!reqs.length) return 100;
       const avgRatio = reqs.reduce((s, k) => s + clamp((p.stats[k] || 0) / job.req[k], 0, 1.35), 0) / reqs.length;
-      let base = avgRatio >= 1.0 ? Math.min(100, 92 + (avgRatio - 1.0) * 23) : 12 + Math.pow(avgRatio, 1.35) * 78;
+      let base = avgRatio >= 1.0 ? Math.min(98, 84 + (avgRatio - 1.0) * 35) : 8 + Math.pow(avgRatio, 1.55) * 74;
       const luckBonus = clamp(((p.luck || 50) - 50) * 0.14, -6, 8);
       const itemBonus = (p.cloverBuff ? 12 : 0) + (p.promoBuff ? 25 : 0);
-      return Math.round(clamp(base + luckBonus + itemBonus, 12, 100));
+      return Math.round(clamp(base + luckBonus + itemBonus, 8, 100));
     }
     function calcPromoChance(p, job) {
       if (!job) return 0;
       if (p.jobRank >= 5) return 100;
       const reqs = ['intel', 'health', 'sense'].map(k => ({ k, req: Math.max(1, (job.promo[k] || 1) * p.jobRank) }));
       const avgRatio = reqs.reduce((s, r) => s + clamp((p.stats[r.k] || 0) / r.req, 0, 1.35), 0) / reqs.length;
-      let base = avgRatio >= 1.0 ? Math.min(100, 90 + (avgRatio - 1.0) * 28) : 12 + Math.pow(avgRatio, 1.35) * 76;
+      let base = avgRatio >= 1.0 ? Math.min(97, 82 + (avgRatio - 1.0) * 38) : 8 + Math.pow(avgRatio, 1.6) * 72;
       const luckBonus = clamp(((p.luck || 50) - 50) * 0.14, -6, 8);
       const itemBonus = (p.cloverBuff ? 12 : 0) + (p.promoBuff ? 25 : 0);
-      return Math.round(clamp(base + luckBonus + itemBonus, 12, 100));
+      return Math.round(clamp(base + luckBonus + itemBonus, 8, 100));
     }
     function getChanceBadgeClass(pct) {
       if (pct >= 80) return 'bg-emerald-100 text-emerald-700 border-emerald-300';
@@ -861,8 +891,8 @@
       return ['intel', 'health', 'sense'].sort((a, b) => (job.req[b] || 0) - (job.req[a] || 0))[0];
     }
 
-    /* --- 5. Exact 1,000-Tile Board Generator (1,000 lifetime / 195 short) + Fast Spatial-Hash Solver --- */
-    function enforceNonOverlappingTiles(nodes, minDist = 3.30) {
+    /* --- 5. Exact 800-Tile Board Generator (800 lifetime / 195 short) + Fast Spatial-Hash Solver --- */
+    function enforceNonOverlappingTiles(nodes, minDist = 3.15) {
       const cell = minDist * 1.15;
       for (let iter = 0; iter < 80; iter++) {
         const grid = new Map();
@@ -938,15 +968,15 @@
       const stuPool = ['stat','money_up','shop','luck','card','treasure','penalty'];
       const twiPool = ['money_up','luck','shop','love','stat','treasure','penalty'];
 
-      // Lifetime EXACT total: 7 fixed + 86 + 100 + 61 + 115*2 + 64*2 + 110*2 + 84*2 = 1,000 nodes (goalId = 999)
+      // Lifetime EXACT total: 7 fixed + 68 + 80 + 49 + 92*2 + 52*2 + 88*2 + 66*2 = 800 nodes (goalId = 799)
       const isLife = course === 'lifetime';
-      const infLen    = isLife ? 86  : 16;
-      const stuLen    = isLife ? 100 : 20;
-      const stuSubLen = isLife ? 61  : 12;
-      const adLen     = isLife ? 115 : 22;
-      const brLen     = isLife ? 64  : 12;
-      const midLen    = isLife ? 110 : 20;
-      const twiLen    = isLife ? 84  : 16;
+      const infLen    = isLife ? 68 : 16;
+      const stuLen    = isLife ? 80 : 20;
+      const stuSubLen = isLife ? 49 : 12;
+      const adLen     = isLife ? 92 : 22;
+      const brLen     = isLife ? 52 : 12;
+      const midLen    = isLife ? 88 : 20;
+      const twiLen    = isLife ? 66 : 16;
 
       // 1. Infant Playground Island (SW)
       let prev = null;
@@ -1049,7 +1079,7 @@
         }
       });
 
-      enforceNonOverlappingTiles(nodes, 3.30);
+      enforceNonOverlappingTiles(nodes, 3.15);
       return { course, nodes, nodeMap: Object.fromEntries(nodes.map(n => [n.id, n])), goalId };
     }
 
@@ -1061,8 +1091,9 @@
 
     let myPeerId = 'local-' + Math.random().toString(36).slice(2, 9);
     let isHost = true, board = buildBoard('lifetime');
-    /* --- 6.5. Stock Market (Updates every 2 full rounds; trade ONLY right after update) --- */
+    /* --- 6.5. Stock Market (2-round wait -> alternating News Rumor Turn <-> Trade Window) --- */
     const STOCK_ROUND_INTERVAL = 2;
+    const STOCK_INIT_NEWS = '장 개장 대기! 2바퀴 후 첫 뉴스가 발표되며, 이후 [뉴스 예고 ↔ 매수·매도 창]이 번갈아 열립니다.';
     const STOCKS = [
       { id: 'tech', name: '드림테크', icon: '💻', initPrice: 300, minDelta: -0.22, maxDelta: 0.26, tag: '기술주' },
       { id: 'food', name: '달콤베이커리', icon: '🥐', initPrice: 150, minDelta: -0.10, maxDelta: 0.12, tag: '안정주' },
@@ -1072,12 +1103,25 @@
     ];
     const findStockMeta = id => STOCKS.find(x => x.id === id);
     const createInitialStocks = () => STOCKS.map(s => ({ id: s.id, price: s.initPrice, prevPrice: s.initPrice, changePct: 0, history: [s.initPrice] }));
+    function resetStockState(st = state) {
+      st.stocks = createInitialStocks();
+      st.stockNews = STOCK_INIT_NEWS;
+      st.stockTick = 0;
+      st.stockRoundsDone = 0;
+      st.stockPendingIds = [];
+      st.stockStage = 'wait';
+      st.stockRumor = null;
+      st.stockLastResult = null;
+    }
     function ensureStockState() {
       if (!Array.isArray(state.stocks) || state.stocks.length !== STOCKS.length) state.stocks = createInitialStocks();
-      if (typeof state.stockNews !== 'string') state.stockNews = '장 개장 대기! 모두의 턴이 2바퀴 돌 때마다 주가 변동·거래가 열립니다.';
+      if (typeof state.stockNews !== 'string') state.stockNews = STOCK_INIT_NEWS;
       if (typeof state.stockTick !== 'number') state.stockTick = 0;
       if (typeof state.stockRoundsDone !== 'number') state.stockRoundsDone = 0;
       if (!Array.isArray(state.stockPendingIds)) state.stockPendingIds = [];
+      if (!['wait', 'news', 'trade'].includes(state.stockStage)) state.stockStage = (state.phase === 'stock_window' ? 'trade' : 'wait');
+      if (state.stockRumor === undefined) state.stockRumor = null;
+      if (state.stockLastResult === undefined) state.stockLastResult = null;
       (state.players || []).forEach(p => { if (!p.portfolio || typeof p.portfolio !== 'object') p.portfolio = {}; });
     }
     function getStockState(id) {
@@ -1092,28 +1136,96 @@
         return sum + (st && h?.shares > 0 ? st.price * h.shares : 0);
       }, 0);
     }
-    function updateStockPrices() {
+    function issueStockNews() {
       ensureStockState();
-      const evRoll = Math.random();
-      let mode = 'normal', targetId = null, news = '일반 장세로 주가가 변동되었습니다.';
-      if (evRoll < 0.12) { mode = 'surge'; targetId = pickRandom(STOCKS).id; }
-      else if (evRoll < 0.24) { mode = 'drop'; targetId = pickRandom(STOCKS).id; }
-      else if (evRoll < 0.30) { mode = 'boom'; news = '📈 전체 시장 호황! 모든 종목 상승세'; }
-      else if (evRoll < 0.36) { mode = 'dip'; news = '📉 시장 일시 조정! 모든 종목 약세'; }
+      const roll = Math.random();
+      let rumor;
+      if (roll < 0.34) {
+        const meta = pickRandom(STOCKS);
+        const lines = [
+          `${meta.icon} ${meta.name} 신제품 반응이 심상치 않다는 소문이 돕니다...`,
+          `${meta.icon} ${meta.name} 대형 계약 임박설이 증권가에 퍼지고 있습니다.`,
+          `일부 애널리스트 사이에서 ${meta.icon} ${meta.name} 저평가 이야기가 오르내립니다.`
+        ];
+        rumor = { kind: 'stock', targetId: meta.id, dir: 'up', headline: pickRandom(lines) };
+      } else if (roll < 0.68) {
+        const meta = pickRandom(STOCKS);
+        const lines = [
+          `${meta.icon} ${meta.name} 내부 일정 지연 루머가 조용히 돌고 있습니다...`,
+          `${meta.icon} ${meta.name} 실적 둔화 우려가 일부에서 제기되었습니다.`,
+          `${meta.icon} ${meta.name} 차익 실현 매물이 나올 수 있다는 경계감이 번집니다.`
+        ];
+        rumor = { kind: 'stock', targetId: meta.id, dir: 'down', headline: pickRandom(lines) };
+      } else if (roll < 0.80) {
+        rumor = { kind: 'market', targetId: null, dir: 'up', headline: '전체 시장에 훈풍이 불 것이라는 낙관론이 슬며시 나옵니다...' };
+      } else if (roll < 0.92) {
+        rumor = { kind: 'market', targetId: null, dir: 'down', headline: '투자 심리가 잠시 위축될 수 있다는 신중론이 고개를 들고 있습니다...' };
+      } else {
+        rumor = { kind: 'mixed', targetId: null, dir: 'neutral', headline: '방향을 가늠하기 힘든 혼조세 예고! 의외의 급변동 가능성이 거론됩니다...' };
+      }
+      state.stockRumor = rumor;
+      state.stockNews = rumor.headline;
+      return rumor;
+    }
+    function resolvePendingStockNewsAndUpdatePrices() {
+      ensureStockState();
+      const rumor = state.stockRumor;
+      let resText = '일반 장세로 주가가 변동되었습니다.';
+      let surpriseId = null;
+      let surpriseDelta = 0;
+      let marketShift = null;
+
+      if (rumor) {
+        if (rumor.kind === 'stock' && rumor.targetId) {
+          const meta = findStockMeta(rumor.targetId);
+          const twisted = Math.random() < 0.30;
+          const up = rumor.dir === 'up' ? !twisted : twisted;
+          surpriseId = rumor.targetId;
+          surpriseDelta = up ? rand(0.14, 0.28) : rand(-0.25, -0.13);
+          if (meta) {
+            if (!twisted) {
+              resText = up
+                ? `🔥 ${meta.icon} ${meta.name} 호재 소문 적중! 강세 마감`
+                : `⛈️ ${meta.icon} ${meta.name} 우려가 현실화되며 약세 마감`;
+            } else {
+              resText = up
+                ? `🔄 ${meta.icon} ${meta.name} 반전! 우려를 딛고 급반등`
+                : `🔄 ${meta.icon} ${meta.name} 반전! 기대와 달리 차익 매물로 하락`;
+            }
+          }
+        } else if (rumor.kind === 'market') {
+          const twisted = Math.random() < 0.28;
+          const up = rumor.dir === 'up' ? !twisted : twisted;
+          marketShift = up ? 'boom' : 'dip';
+          if (!twisted) {
+            resText = up ? '📈 낙관론 적중! 증시 전반 상승세' : '📉 신중론 적중! 증시 전반 조정장';
+          } else {
+            resText = up ? '🔄 반전 장세! 약세 예상 깨고 증시 반등' : '🔄 반전 장세! 호황 기대 꺾이며 동반 하락';
+          }
+        } else {
+          const meta = pickRandom(STOCKS);
+          const up = Math.random() < 0.5;
+          surpriseId = meta.id;
+          surpriseDelta = up ? rand(0.18, 0.32) : rand(-0.26, -0.15);
+          resText = up
+            ? `⚡ 혼조 속 깜짝 급등! ${meta.icon} ${meta.name} 강세`
+            : `⚡ 혼조 속 급락! ${meta.icon} ${meta.name} 약세`;
+        }
+      }
+
       state.stocks.forEach(st => {
         const meta = findStockMeta(st.id);
         st.prevPrice = st.price;
-        let delta = rand(meta.minDelta, meta.maxDelta);
-        if (mode === 'surge' && st.id === targetId) { delta = rand(0.15, 0.28); news = `🔥 ${meta.icon} ${meta.name} 호재 급등!`; }
-        else if (mode === 'drop' && st.id === targetId) { delta = rand(-0.24, -0.14); news = `⛈️ ${meta.icon} ${meta.name} 악재 하락!`; }
-        else if (mode === 'boom') delta = Math.abs(delta) * 0.6 + 0.05;
-        else if (mode === 'dip') delta = -(Math.abs(delta) * 0.55 + 0.04);
+        let delta = rand(meta.minDelta * 0.65, meta.maxDelta * 0.65);
+        if (surpriseId && st.id === surpriseId) delta = surpriseDelta;
+        else if (marketShift === 'boom') delta = Math.abs(rand(meta.minDelta * 0.5, meta.maxDelta * 0.8)) + 0.05;
+        else if (marketShift === 'dip') delta = -(Math.abs(rand(meta.minDelta * 0.8, meta.maxDelta * 0.5)) + 0.04);
         st.price = Math.max(40, Math.min(5000, Math.round((st.prevPrice * (1 + delta)) / 10) * 10));
         st.changePct = st.prevPrice > 0 ? +(((st.price - st.prevPrice) / st.prevPrice) * 100).toFixed(1) : 0;
         st.history = [...(st.history || []).slice(-7), st.price];
       });
-      state.stockNews = news;
-      state.stockTick = (state.stockTick || 0) + 1;
+      state.stockLastResult = { text: resText, tick: state.stockTick || 0 };
+      return state.stockLastResult;
     }
     function executeStockTrade(p, stockId, side, rawQty) {
       if (!p) return { ok: false, msg: '플레이어 오류' };
@@ -1160,7 +1272,8 @@
         if (p.assets >= 700 && Math.random() < 0.45) {
           const tr = p.aiTrait?.id || 'investor';
           const prefs = tr === 'gambler' ? ['bio', 'tech'] : (tr === 'scholar' ? ['tech', 'gold'] : (tr === 'investor' ? ['food', 'gold'] : ['food', 'travel', 'tech']));
-          const targetId = pickRandom(prefs);
+          const rm = state.stockRumor;
+          const targetId = (rm && rm.kind === 'stock' && rm.dir === 'up' && rm.targetId && Math.random() < 0.65) ? rm.targetId : pickRandom(prefs);
           const st = getStockState(targetId);
           if (st) {
             const maxBuy = Math.floor((p.assets - 400) / st.price);
@@ -1201,15 +1314,34 @@
       const isWin = state.phase === 'stock_window';
       const isPending = isWin && (state.stockPendingIds || []).includes(p.id);
       const canTrade = isWin && isPending && !p.isAI;
-      const remRounds = Math.max(1, STOCK_ROUND_INTERVAL - (state.stockRoundsDone || 0));
+      const remWait = Math.max(1, STOCK_ROUND_INTERVAL - (state.stockRoundsDone || 0));
       const badge = $('stock-window-badge');
-      badge.textContent = canTrade ? `매매 가능 (제${state.stockTick}장)` : (isWin ? '거래 대기중' : `개장까지 ${remRounds}바퀴`);
-      badge.className = `text-[11px] font-black px-2 py-0.5 rounded-full border shrink-0 ${canTrade ? 'bg-emerald-100 text-emerald-700 border-emerald-300' : 'bg-slate-100 text-slate-600 border-slate-300'}`;
-      $('stock-news-banner').textContent = canTrade
-        ? `📢 ${state.stockNews} (2바퀴 완료! 지금 매수·매도 가능!)`
-        : (isWin
-          ? `📢 ${state.stockNews} · 다른 친구의 거래 완료를 기다리는 중입니다.`
-          : `🔒 ${state.stockNews} — 모두의 턴이 ${STOCK_ROUND_INTERVAL}바퀴 돌 때마다 거래가 열립니다. (다음 개장까지 ${remRounds}바퀴 남음)`);
+      if (canTrade) {
+        badge.textContent = `매매 턴 (제${state.stockTick}장)`;
+        badge.className = 'text-[11px] font-black px-2 py-0.5 rounded-full border shrink-0 bg-emerald-100 text-emerald-700 border-emerald-300';
+      } else if (state.stockStage === 'news') {
+        badge.textContent = '뉴스 턴 (다음 바퀴 매매)';
+        badge.className = 'text-[11px] font-black px-2 py-0.5 rounded-full border shrink-0 bg-amber-100 text-amber-800 border-amber-300';
+      } else if (isWin) {
+        badge.textContent = '거래 대기중';
+        badge.className = 'text-[11px] font-black px-2 py-0.5 rounded-full border shrink-0 bg-slate-100 text-slate-600 border-slate-300';
+      } else {
+        badge.textContent = `첫 뉴스까지 ${remWait}바퀴`;
+        badge.className = 'text-[11px] font-black px-2 py-0.5 rounded-full border shrink-0 bg-slate-100 text-slate-600 border-slate-300';
+      }
+      const prevRes = state.stockLastResult?.text
+        ? `<div class="mb-1 text-slate-700"><b>직전 결과:</b> ${state.stockLastResult.text}</div>`
+        : '';
+      const curHeadline = state.stockRumor?.headline || state.stockNews;
+      if (canTrade) {
+        $('stock-news-banner').innerHTML = `${prevRes}<div><b>힌트 확인 후 매수/매도하세요:</b> ${curHeadline}</div>`;
+      } else if (state.stockStage === 'news') {
+        $('stock-news-banner').innerHTML = `${prevRes}<div><b>예고 뉴스 (가격 미변동):</b> ${curHeadline}</div><div class="mt-1 text-amber-700">다음 바퀴 완료 시 매수·매도 창이 열립니다!</div>`;
+      } else if (isWin) {
+        $('stock-news-banner').innerHTML = `${prevRes}<div>📢 ${curHeadline} · 다른 친구의 거래 완료를 기다리는 중입니다.</div>`;
+      } else {
+        $('stock-news-banner').innerHTML = `🔒 ${state.stockNews} (첫 뉴스까지 ${remWait}바퀴 남음)`;
+      }
       const evalVal = getStockPortfolioValue(p);
       $('stock-trader-info').innerHTML = `<span>${p.face} <b>${p.nickname}</b>${!state.isOnline && isWin && state.stockPendingIds.length > 1 ? ` <span class="text-amber-600">(${state.stockPendingIds.length}명 남음)</span>` : ''}</span>
         <span class="flex items-center gap-2"><span class="${p.assets < 0 ? 'text-rose-600' : 'text-emerald-600'} font-black">현금 ${fmtMoney(p.assets)}</span><span class="text-sky-600 font-black">주식 ${fmtMoney(evalVal)}</span></span>`;
@@ -1277,7 +1409,7 @@
     let state = {
       mode: 'lobby', isOnline: false, roomCode: null, hostId: myPeerId, course: 'lifetime',
       phase: 'lobby', turn: 1, turnIndex: 0, players: [],
-      activeEvent: null, finishOrder: [], finaleData: null, finaleStep: 0, stocks: createInitialStocks(), stockNews: '장 개장 대기! 모두의 턴이 2바퀴 돌 때마다 주가 변동·거래가 열립니다.', stockTick: 0, stockRoundsDone: 0, stockPendingIds: [], updatedAt: Date.now()
+      activeEvent: null, finishOrder: [], finaleData: null, finaleStep: 0, stocks: createInitialStocks(), stockNews: STOCK_INIT_NEWS, stockTick: 0, stockRoundsDone: 0, stockPendingIds: [], stockStage: 'wait', stockRumor: null, stockLastResult: null, updatedAt: Date.now()
     };
 
     const currentPlayer = () => state.players[state.turnIndex] || null;
@@ -1362,6 +1494,184 @@
 
     window.GameApp = { getState: () => state, getBoard: () => board, getCurrentPlayer: currentPlayer, getColor, TILE_META, ERAS };
 
+    /* --- 6.9. Save / Load / v7,v6->v8 Compatibility & Seat ID Remap --- */
+    let claimedPeerIds = new Set();
+    let selectedSavePayload = null;
+
+    function cloneJSON(obj) { return JSON.parse(JSON.stringify(obj)); }
+    function readSavedPayload() {
+      const keys = [SAVE_KEY, ...LEGACY_SAVE_KEYS];
+      for (const k of keys) {
+        const raw = SafeStorage.get(k);
+        if (!raw) continue;
+        try {
+          const d = JSON.parse(raw);
+          if (d && d.state && Array.isArray(d.state.players)) return d;
+        } catch {}
+      }
+      return null;
+    }
+    function getSavedLifetimeLen(payload) {
+      if (!payload) return LIFETIME_LENGTH;
+      if (typeof payload.lifetimeLength === 'number' && payload.lifetimeLength > 1) return payload.lifetimeLength;
+      if (payload.boardVersion >= 8) return LIFETIME_LENGTH;
+      if (payload.boardVersion === 7) return 700;
+      return 1000;
+    }
+    function saveGameData(silent = true) {
+      if (!state || state.mode !== 'playing') return null;
+      try {
+        const payload = {
+          boardVersion: BOARD_VERSION,
+          lifetimeLength: LIFETIME_LENGTH,
+          state: cloneJSON(state),
+          savedAt: Date.now()
+        };
+        payload.state.isOnline = false;
+        payload.state.resumedFromSave = false;
+        SafeStorage.set(SAVE_KEY, JSON.stringify(payload));
+        if (!silent) showToast('저장 완료!', 'success');
+        return payload;
+      } catch {
+        if (!silent) showToast('저장에 실패했어요.', 'warn');
+        return null;
+      }
+    }
+    function normalizeLoadedPositions(st, targetBoard, savedLifetimeLen = 1000) {
+      const maxIdx = targetBoard.goalId;
+      const scale = st.course === 'lifetime' && savedLifetimeLen !== targetBoard.nodes.length
+        ? maxIdx / Math.max(1, savedLifetimeLen - 1)
+        : 1;
+      (st.players || []).forEach(p => {
+        const raw = typeof p.pos === 'number' && Number.isFinite(p.pos) ? p.pos : 0;
+        const mapped = p.finished ? maxIdx : Math.round(raw * scale);
+        p.pos = clamp(mapped, 0, maxIdx);
+      });
+    }
+    function remapPlayerId(st, oldId, newId) {
+      if (!st || !oldId || oldId === newId) return;
+      const p = (st.players || []).find(x => x.id === oldId);
+      if (p) p.id = newId;
+      if (st.hostId === oldId) st.hostId = newId;
+      if (st.activeEvent) {
+        if (st.activeEvent.playerId === oldId) st.activeEvent.playerId = newId;
+        (st.activeEvent.choices || []).forEach(ch => {
+          if (ch && ch.targetId === oldId) ch.targetId = newId;
+        });
+      }
+      if (Array.isArray(st.stockPendingIds)) {
+        st.stockPendingIds = st.stockPendingIds.map(id => (id === oldId ? newId : id));
+      }
+      if (Array.isArray(st.finishOrder)) {
+        st.finishOrder = st.finishOrder.map(id => (id === oldId ? newId : id));
+      }
+      if (Array.isArray(st.finaleData?.entries)) {
+        st.finaleData.entries.forEach(e => {
+          if (e && e.id === oldId) e.id = newId;
+        });
+      }
+    }
+    function normalizeLoadedStateExtras(st) {
+      if (!st.course) st.course = 'lifetime';
+      if (!Array.isArray(st.finishOrder)) st.finishOrder = [];
+      if (!Array.isArray(st.players)) st.players = [];
+      st.players.forEach(p => {
+        if (!Array.isArray(p.kids)) p.kids = [];
+        if (!Array.isArray(p.cards)) p.cards = [];
+        if (!Array.isArray(p.bag)) p.bag = [];
+        if (!Array.isArray(p.treasures)) p.treasures = [];
+        if (!Array.isArray(p.seenPartnerIds)) p.seenPartnerIds = [];
+        if (!p.portfolio || typeof p.portfolio !== 'object') p.portfolio = {};
+        if (!p.stats || typeof p.stats !== 'object') p.stats = { intel: 2, health: 2, sense: 2 };
+      });
+      if (!Number.isInteger(st.turnIndex) || st.turnIndex < 0 || st.turnIndex >= st.players.length) st.turnIndex = 0;
+      if (!Number.isInteger(st.turn) || st.turn < 1) st.turn = 1;
+      if (!st.phase || st.phase === 'lobby') st.phase = 'turn_start';
+    }
+    function applyLoadedSave(payload) {
+      if (!payload?.state || !Array.isArray(payload.state.players) || !payload.state.players.length) {
+        showToast('불러올 플레이어 데이터가 없어요.', 'warn');
+        return false;
+      }
+      destroyPeer();
+      claimedPeerIds.clear();
+      state = cloneJSON(payload.state);
+      normalizeLoadedStateExtras(state);
+      state.mode = 'playing';
+      state.isOnline = false;
+      state.roomCode = null;
+      state.hostId = myPeerId;
+      state.resumedFromSave = false;
+      isHost = true;
+      ensureStockState();
+      ensureHouseState();
+      stockManualOpen = false;
+      stockAutoOpenedTick = -1;
+      if (state.phase === 'stock_window' && !(state.stockPendingIds || []).length) state.phase = 'turn_start';
+      if (state.phase === 'tile_event' && !state.activeEvent) state.phase = 'turn_start';
+      board = buildBoard(state.course || 'lifetime');
+      const savedLen = getSavedLifetimeLen(payload);
+      normalizeLoadedPositions(state, board, savedLen);
+      saveGameData(true);
+      window.Board3D?.rebuildBoard?.();
+      window.Board3D?.setCamera?.('follow');
+      startWatchdog();
+      $('save-modal')?.classList.add('hidden');
+      renderAll();
+      const scaled = state.course === 'lifetime' && savedLen !== board.nodes.length;
+      showToast(scaled ? `구버전(${savedLen.toLocaleString('ko-KR')}칸) 저장을 800칸 위치로 보정해 불러왔어요!` : '저장된 게임을 이어합니다!', 'success');
+      return true;
+    }
+    function swapHostResumeSeat(targetId) {
+      if (!isHost || !state.resumedFromSave) return;
+      const hostP = state.players.find(p => p.id === myPeerId);
+      const targetP = state.players.find(p => p.id === targetId);
+      if (!hostP || !targetP || hostP === targetP) return;
+      if (claimedPeerIds.has(targetId) && targetId !== myPeerId) {
+        showToast('이미 다른 친구가 접속한 좌석이에요.', 'warn');
+        return;
+      }
+      const tempId = 'seat-' + Math.random().toString(36).slice(2, 9);
+      const targetWasAI = Boolean(targetP.isAI);
+      remapPlayerId(state, myPeerId, tempId);
+      remapPlayerId(state, targetId, myPeerId);
+      remapPlayerId(state, tempId, targetId);
+      state.hostId = myPeerId;
+      targetP.isAI = false;
+      targetP.ready = true;
+      hostP.isAI = targetWasAI;
+      if (hostP.isAI && !hostP.aiTrait) hostP.aiTrait = AI_PERSONALITIES[0];
+      claimedPeerIds.delete(targetId);
+      claimedPeerIds.add(myPeerId);
+      broadcastState();
+      showToast(`내 좌석을 [${targetP.nickname}](으)로 변경했어요!`, 'success');
+    }
+    function getActiveSavePayload() {
+      return selectedSavePayload || readSavedPayload();
+    }
+    function refreshSaveModal() {
+      const d = getActiveSavePayload();
+      const box = $('save-info-box');
+      if (!box) return;
+      if (d?.state) {
+        const dt = d.savedAt ? new Date(d.savedAt).toLocaleString('ko-KR') : '시각 정보 없음';
+        const savedLen = getSavedLifetimeLen(d);
+        const ver = savedLen === LIFETIME_LENGTH ? 'v8 (800칸)' : `구버전 (${savedLen.toLocaleString('ko-KR')}칸 → 800칸 자동 보정)`;
+        const courseTxt = d.state.course === 'short' ? '단축 (~195칸)' : '평생 (800칸)';
+        const names = (d.state.players || []).map(p => `${p.face || '🙂'}${p.nickname}`).join(', ');
+        const srcTag = selectedSavePayload ? ' · [선택된 JSON 파일]' : ' · [브라우저 자동 저장]';
+        box.innerHTML = `<div><b>${ver}${srcTag}</b></div><div>코스: ${courseTxt} · ${d.state.turn || 1}턴 · ${(d.state.players || []).length}명</div><div class="truncate text-slate-500">참가자: ${names}</div><div class="text-[11px] text-slate-500">저장 시각: ${dt}</div>`;
+        $('btn-save-load-local').disabled = false;
+        $('btn-save-load-online').disabled = false;
+        $('btn-save-export-json').disabled = false;
+      } else {
+        box.textContent = '브라우저에 저장된 게임이 없어요. [JSON 저장 파일 불러오기]로 다른 기기의 저장 파일을 열 수 있어요.';
+        $('btn-save-load-local').disabled = true;
+        $('btn-save-load-online').disabled = true;
+        $('btn-save-export-json').disabled = (state.mode !== 'playing');
+      }
+    }
+
     /* --- 7. PeerJS 1.5.5 Zero-Server Multiplayer --- */
     const PEER_CDNS = [
       'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js',
@@ -1420,7 +1730,7 @@
           createPlayer(myPeerId, myProfile.nickname, myProfile.romancePref, myProfile.colorId, myProfile.face, myProfile.hat, false),
           createPlayer('ai-1', 'AI 루나', 'all', 'lavender', '🐱', '🎀', true, AI_PERSONALITIES[0])
         ],
-        activeEvent: null, finishOrder: [], finaleData: null, finaleStep: 0, stocks: createInitialStocks(), stockNews: '장 개장 대기! 모두의 턴이 2바퀴 돌 때마다 주가 변동·거래가 열립니다.', stockTick: 0, stockRoundsDone: 0, stockPendingIds: [], updatedAt: Date.now()
+        activeEvent: null, finishOrder: [], finaleData: null, finaleStep: 0, stocks: createInitialStocks(), stockNews: STOCK_INIT_NEWS, stockTick: 0, stockRoundsDone: 0, stockPendingIds: [], stockStage: 'wait', stockRumor: null, stockLastResult: null, updatedAt: Date.now()
       };
       $('lobby-home').classList.add('hidden'); $('lobby-room').classList.remove('hidden');
       const fb = $('room-fallback-banner');
@@ -1429,45 +1739,99 @@
       renderRoomUI();
     }
 
-    async function createOnlineRoom(retry = 0) {
+    async function createOnlineRoom(retry = 0, resumePayload = null) {
       destroyPeer(); isHost = true;
+      const fallbackToLocal = (msg) => {
+        if (resumePayload?.state) {
+          showToast(`${msg} 저장된 게임을 로컬·AI로 이어합니다!`, 'warn');
+          applyLoadedSave(resumePayload);
+        } else {
+          openLocalRoom(msg);
+        }
+      };
       setLobbyStatus('⏳ PeerJS 로딩 중...'); setNetPill('연결 중', 'wait');
-      try { await loadPeerScript(); } catch (e) { const msg = mapPeerError(e); setLobbyStatus(`⚠️ ${msg}`, true); openLocalRoom(msg); return; }
+      try { await loadPeerScript(); } catch (e) { const msg = mapPeerError(e); setLobbyStatus(`⚠️ ${msg}`, true); fallbackToLocal(msg); return; }
 
       const code = genCode();
       setLobbyStatus(`📡 시그널링 서버 연결 중... (시도 ${retry + 1}/5)`);
       let settled = false;
-      peerCreateTimer = setTimeout(() => { if (settled) return; settled = true; const msg = '8초 내에 서버 응답이 없었어요.'; setLobbyStatus(`⚠️ ${msg}`, true); openLocalRoom(msg); }, 8000);
+      peerCreateTimer = setTimeout(() => { if (settled) return; settled = true; const msg = '8초 내에 서버 응답이 없었어요.'; setLobbyStatus(`⚠️ ${msg}`, true); fallbackToLocal(msg); }, 8000);
 
-      try { peer = new window.Peer(`dreamlife3d-v3-${code}`, PEER_CFG); }
-      catch (e) { settled = true; clearTimeout(peerCreateTimer); const msg = mapPeerError(e); setLobbyStatus(`⚠️ ${msg}`, true); openLocalRoom(msg); return; }
+      try { peer = new window.Peer(`dreamlife3d-v8-${code}`, PEER_CFG); }
+      catch (e) { settled = true; clearTimeout(peerCreateTimer); const msg = mapPeerError(e); setLobbyStatus(`⚠️ ${msg}`, true); fallbackToLocal(msg); return; }
 
       peer.on('open', id => {
         if (settled) return; settled = true; clearTimeout(peerCreateTimer); myPeerId = id;
-        state = {
-          mode: 'lobby', isOnline: true, roomCode: code, hostId: id, course: 'lifetime',
-          phase: 'lobby', turn: 1, turnIndex: 0,
-          players: [createPlayer(id, myProfile.nickname, myProfile.romancePref, myProfile.colorId, myProfile.face, myProfile.hat, false)],
-          activeEvent: null, finishOrder: [], finaleData: null, finaleStep: 0, stocks: createInitialStocks(), stockNews: '장 개장 대기! 모두의 턴이 2바퀴 돌 때마다 주가 변동·거래가 열립니다.', stockTick: 0, stockRoundsDone: 0, stockPendingIds: [], updatedAt: Date.now()
-        };
+        claimedPeerIds = new Set();
+        if (resumePayload?.state && Array.isArray(resumePayload.state.players) && resumePayload.state.players.length) {
+          state = cloneJSON(resumePayload.state);
+          normalizeLoadedStateExtras(state);
+          state.resumePrevPhase = state.phase || 'turn_start';
+          state.resumeSavedLen = getSavedLifetimeLen(resumePayload);
+          state.mode = 'lobby';
+          state.phase = 'lobby';
+          state.isOnline = true;
+          state.roomCode = code;
+          state.hostId = id;
+          state.resumedFromSave = true;
+          ensureStockState();
+          ensureHouseState();
+          board = buildBoard(state.course || 'lifetime');
+          normalizeLoadedPositions(state, board, state.resumeSavedLen);
+          window.Board3D?.rebuildBoard?.();
+          const hostSeat = state.players.find(p => !p.isAI) || state.players[0];
+          if (hostSeat) {
+            hostSeat.isAI = false;
+            hostSeat.ready = true;
+            remapPlayerId(state, hostSeat.id, id);
+            state.hostId = id;
+            claimedPeerIds.add(id);
+          }
+          // Ensure non-host seats start with clean unclaimed seat IDs
+          state.players.forEach((p, idx) => {
+            if (p.id !== id && (!p.id || p.id.startsWith('local-'))) {
+              remapPlayerId(state, p.id, `seat-${idx}-${Math.random().toString(36).slice(2, 6)}`);
+            }
+          });
+        } else {
+          state = {
+            mode: 'lobby', isOnline: true, roomCode: code, hostId: id, course: 'lifetime',
+            phase: 'lobby', turn: 1, turnIndex: 0,
+            players: [createPlayer(id, myProfile.nickname, myProfile.romancePref, myProfile.colorId, myProfile.face, myProfile.hat, false)],
+            activeEvent: null, finishOrder: [], finaleData: null, finaleStep: 0, stocks: createInitialStocks(), stockNews: STOCK_INIT_NEWS, stockTick: 0, stockRoundsDone: 0, stockPendingIds: [], stockStage: 'wait', stockRumor: null, stockLastResult: null, updatedAt: Date.now()
+          };
+        }
         $('room-fallback-banner').classList.add('hidden');
         setLobbyStatus(`✅ 온라인 방 생성 완료! 코드: ${code}`); setNetPill('온라인 호스트', 'ok');
         $('lobby-home').classList.add('hidden'); $('lobby-room').classList.remove('hidden');
-        renderRoomUI(); showToast(`온라인 방 생성 완료! 코드: ${code}`, 'success');
+        renderRoomUI(); showToast(state.resumedFromSave ? `이어하기 방 생성 완료! 코드: ${code}` : `온라인 방 생성 완료! 코드: ${code}`, 'success');
       });
       peer.on('connection', conn => {
         conn.on('data', data => handleHostMessage(conn, data));
         conn.on('close', () => {
           const p = state.players.find(x => x.id === conn.peer);
-          if (p && !p.isAI) { p.isAI = true; p.aiTrait = AI_PERSONALITIES[0]; if (Array.isArray(state.stockPendingIds)) { state.stockPendingIds = state.stockPendingIds.filter(id => id !== p.id); if (state.phase === 'stock_window' && !state.stockPendingIds.length) state.phase = 'turn_start'; } broadcastFX('toast', { msg: `${p.nickname} 연결 끊김 → AI 인계!`, tone: 'warn' }); broadcastState(); setTimeout(() => maybeRunAI(), 250); }
+          if (state.mode === 'lobby' && state.resumedFromSave && p && !p.isAI) {
+            claimedPeerIds.delete(conn.peer);
+            remapPlayerId(state, conn.peer, 'seat-' + Math.random().toString(36).slice(2, 9));
+            broadcastFX('toast', { msg: `${p.nickname} 좌석이 다시 비었어요.`, tone: 'warn' });
+            broadcastState();
+          } else if (p && !p.isAI) {
+            p.isAI = true; p.aiTrait = AI_PERSONALITIES[0];
+            if (Array.isArray(state.stockPendingIds)) {
+              state.stockPendingIds = state.stockPendingIds.filter(pid => pid !== p.id);
+              if (state.phase === 'stock_window' && !state.stockPendingIds.length) state.phase = 'turn_start';
+            }
+            broadcastFX('toast', { msg: `${p.nickname} 연결 끊김 → AI 인계!`, tone: 'warn' });
+            broadcastState(); setTimeout(() => maybeRunAI(), 250);
+          }
           guestConns.delete(conn.peer);
         });
       });
       peer.on('disconnected', () => { if (peer && !peer.destroyed) { try { peer.reconnect(); } catch {} } });
       peer.on('error', err => {
-        if (err?.type === 'unavailable-id' && retry < 4 && !settled) { settled = true; clearTimeout(peerCreateTimer); createOnlineRoom(retry + 1); return; }
+        if (err?.type === 'unavailable-id' && retry < 4 && !settled) { settled = true; clearTimeout(peerCreateTimer); createOnlineRoom(retry + 1, resumePayload); return; }
         if (settled) return; settled = true; clearTimeout(peerCreateTimer);
-        const msg = mapPeerError(err); setLobbyStatus(`⚠️ ${msg}`, true); openLocalRoom(msg);
+        const msg = mapPeerError(err); setLobbyStatus(`⚠️ ${msg}`, true); fallbackToLocal(msg);
       });
     }
 
@@ -1484,7 +1848,7 @@
       try { peer = new window.Peer(PEER_CFG); } catch (e) { settled = true; clearTimeout(peerCreateTimer); setLobbyStatus(`⚠️ ${mapPeerError(e)}`, true); return; }
 
       peer.on('open', id => {
-        myPeerId = id; hostConn = peer.connect(`dreamlife3d-v3-${code}`, { reliable: true });
+        myPeerId = id; hostConn = peer.connect(`dreamlife3d-v8-${code}`, { reliable: true });
         hostConn.on('open', () => {
           if (settled) return; settled = true; clearTimeout(peerCreateTimer);
           setNetPill('온라인 참가', 'ok'); setLobbyStatus(`✅ ${code} 방 연결 완료!`);
@@ -1526,11 +1890,29 @@
 
     async function handleHostMessage(conn, data) {
       if (data.type === 'JOIN') {
+        const pf = data.profile;
+        if (state.resumedFromSave) {
+          const existing = state.players.find(p => p.id === pf.id);
+          if (existing) {
+            guestConns.set(conn.peer, conn);
+            claimedPeerIds.add(pf.id);
+            broadcastState(); return;
+          }
+          const openSeat = state.players.find(p => !p.isAI && !claimedPeerIds.has(p.id));
+          if (openSeat) {
+            guestConns.set(conn.peer, conn);
+            remapPlayerId(state, openSeat.id, pf.id);
+            openSeat.ready = true;
+            claimedPeerIds.add(pf.id);
+            broadcastFX('toast', { msg: `${pf.nickname}님이 [${openSeat.nickname}] 좌석에 합류!`, tone: 'success' });
+            broadcastState(); return;
+          }
+        }
         if (state.players.length >= 6) { conn.send?.({ type: 'ROOM_FULL' }); return; }
         guestConns.set(conn.peer, conn);
-        const pf = data.profile;
         if (!state.players.some(p => p.id === pf.id)) {
           state.players.push(createPlayer(pf.id, pf.nickname, pf.romancePref, pf.colorId, pf.face, pf.hat, false));
+          if (state.resumedFromSave) claimedPeerIds.add(pf.id);
           broadcastFX('toast', { msg: `${pf.nickname}님 입장!`, tone: 'success' });
         }
         broadcastState();
@@ -1740,22 +2122,50 @@
     }
 
     function renderRoomUI() {
-      $('room-mode-title').textContent = state.isOnline ? '온라인 대기실 (PeerJS)' : '로컬 / AI 대전';
+      const isResume = Boolean(state.resumedFromSave);
+      $('room-mode-title').textContent = state.isOnline ? (isResume ? '온라인 이어하기 대기실' : '온라인 대기실 (PeerJS)') : '로컬 / AI 대전';
       $('room-code-box').classList.toggle('hidden', !state.isOnline);
       $('display-room-code').textContent = state.roomCode || '-----';
-      $('btn-add-local-player').classList.toggle('hidden', state.isOnline);
-      $('btn-add-ai').classList.toggle('hidden', !isHost);
+      $('btn-add-local-player').classList.toggle('hidden', state.isOnline || isResume);
+      $('btn-add-ai').classList.toggle('hidden', !isHost || isResume);
       $('btn-start-game').classList.toggle('hidden', !isHost);
+      $('btn-start-game').textContent = isResume ? '🚀 이어서 시작!' : '🚀 게임 시작!';
       $('btn-toggle-ready').classList.toggle('hidden', !state.isOnline || isHost);
-      document.querySelectorAll('.course-btn').forEach(b => { const a = b.dataset.course === state.course; b.classList.toggle('btn-lemon', a); b.classList.toggle('btn-white', !a); });
+      const rb = $('room-resume-banner');
+      if (rb) {
+        rb.classList.toggle('hidden', !isResume);
+        if (isResume) {
+          const ct = state.course === 'short' ? '단축 (~195칸)' : '평생 (800칸)';
+          const sl = state.resumeSavedLen || LIFETIME_LENGTH;
+          const conv = (state.course === 'lifetime' && sl !== LIFETIME_LENGTH) ? ` · ${sl.toLocaleString('ko-KR')}칸→800칸 보정됨` : '';
+          $('room-resume-msg').textContent = `💾 이어하기: ${ct} · ${state.turn || 1}턴 · ${state.players.length}명${conv}`;
+        }
+      }
+      document.querySelectorAll('.course-btn').forEach(b => {
+        const a = b.dataset.course === state.course;
+        b.classList.toggle('btn-lemon', a); b.classList.toggle('btn-white', !a);
+        b.disabled = isResume;
+      });
       const grid = $('room-players-grid'); grid.innerHTML = '';
       for (let i = 0; i < 6; i++) {
         const p = state.players[i], d = document.createElement('div');
         if (p) {
-          d.className = 'p-2 rounded-2xl bg-white border-2 border-slate-100 shadow-sm flex flex-col items-center text-center';
+          const isMe = p.id === myPeerId;
+          const claimed = !p.isAI && (!isResume || isMe || claimedPeerIds.has(p.id));
+          const swappable = isResume && isHost && !isMe && (!claimed || p.isAI);
+          d.className = `p-2 rounded-2xl bg-white border-2 ${isMe ? 'border-amber-400 shadow-md' : 'border-slate-100 shadow-sm'} flex flex-col items-center text-center ${swappable ? 'cursor-pointer hover:border-sky-400' : ''}`;
+          let statusTxt = p.isAI ? (p.aiTrait?.name || 'AI') : (p.ready ? '준비완료' : '대기중');
+          let statusCls = 'text-emerald-600';
+          if (isResume) {
+            if (isMe) { statusTxt = '내 좌석 (호스트)'; statusCls = 'text-amber-600'; }
+            else if (p.isAI) { statusTxt = 'AI (클릭: 내 좌석)'; statusCls = 'text-violet-600'; }
+            else if (claimedPeerIds.has(p.id)) { statusTxt = '접속 완료'; statusCls = 'text-emerald-600'; }
+            else { statusTxt = '빈 좌석 (시작 시 AI)'; statusCls = 'text-slate-500'; }
+          }
           d.innerHTML = `<div class="w-11 h-11 rounded-full flex items-center justify-center text-xl border-2 border-white shadow mb-1" style="background:${getColor(p.colorId).hex}">${p.face}</div>
             <div class="text-[11px] font-black text-slate-800 truncate w-full">${p.isAI ? '[AI] ' : ''}${p.nickname}</div>
-            <div class="text-[10px] font-bold text-emerald-600">${p.isAI ? (p.aiTrait?.name || 'AI') : (p.ready ? '준비완료' : '대기중')}</div>`;
+            <div class="text-[10px] font-bold ${statusCls}">${statusTxt}</div>`;
+          if (swappable) d.onclick = () => swapHostResumeSeat(p.id);
         } else { d.className = 'p-2 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 flex items-center justify-center text-[11px] font-bold text-slate-400 min-h-[86px]'; d.textContent = '빈 자리'; }
         grid.appendChild(d);
       }
@@ -1946,7 +2356,7 @@
       state.activeEvent = {
         id: 'ev-' + Date.now(), playerId: p.id, kind: 'job_pick', rarity: 'rare', icon: '💼', badge: '취업 면접 (전부 도전 가능!)',
         title: '원하는 직업을 선택하세요!',
-        desc: '능력치가 낮아도 최소 12% 확률로 도전 가능! 탈락해도 알바생으로 안전하게 진행됩니다.',
+        desc: '능력치가 낮아도 최소 8% 확률로 도전 가능! 탈락해도 알바생으로 안전하게 진행됩니다.',
         choices: ALL_JOBS.map(j => ({
           id: 'job-' + j.id, jobId: j.id, pct: calcJobChance(p, j), guaranteed: Boolean(j.guaranteed),
           label: `${j.icon} ${j.name} (${fmtMoney(j.base)})`,
@@ -2508,38 +2918,60 @@
 
       if (state.players.every(p => p.finished)) {
         prepareFinaleData(); state.phase = 'finished'; state.finaleStep = 1;
+        saveGameData(true);
         broadcastFX('sound', { sound: 'fanfare' }); broadcastFX('confetti', { count: 180 });
         broadcastState(); return;
       }
       state.turnIndex = (state.turnIndex + 1) % state.players.length;
       if (state.turnIndex === 0) {
         state.turn++;
-        state.stockRoundsDone = (state.stockRoundsDone || 0) + 1;
-        if (state.stockRoundsDone >= STOCK_ROUND_INTERVAL) {
-          state.stockRoundsDone = 0;
-          updateStockPrices();
+        ensureStockState();
+        if (state.stockStage === 'wait') {
+          state.stockRoundsDone = (state.stockRoundsDone || 0) + 1;
+          if (state.stockRoundsDone >= STOCK_ROUND_INTERVAL) {
+            state.stockRoundsDone = 0;
+            state.stockStage = 'news';
+            state.stockLastResult = null;
+            issueStockNews();
+            state.phase = 'turn_start';
+            state.stockPendingIds = [];
+            broadcastFX('sound', { sound: 'coin' });
+            broadcastFX('toast', { msg: `📰 첫 주식 뉴스! ${state.stockNews} (다음 바퀴에 매매 개장)`, tone: 'info' });
+          } else {
+            state.phase = 'turn_start';
+            state.stockPendingIds = [];
+            const remRounds = STOCK_ROUND_INTERVAL - state.stockRoundsDone;
+            broadcastFX('toast', { msg: `📈 ${state.stockRoundsDone}바퀴 완료! 첫 주식 뉴스까지 ${remRounds}바퀴 남았어요.`, tone: 'info' });
+          }
+        } else if (state.stockStage === 'news') {
+          state.stockStage = 'trade';
+          state.stockTick = (state.stockTick || 0) + 1;
           runAIStockTrades();
           const humanIds = state.players.filter(x => !x.isAI).map(x => x.id);
           if (humanIds.length > 0) {
             state.phase = 'stock_window';
             state.stockPendingIds = humanIds;
             broadcastFX('sound', { sound: 'coin' });
-            broadcastFX('toast', { msg: `📈 ${STOCK_ROUND_INTERVAL}바퀴 완료 · 주가 변동! ${state.stockNews}`, tone: 'info' });
+            broadcastFX('toast', { msg: `📈 제${state.stockTick}장 매매 개장! 예고 뉴스를 참고해 거래하세요.`, tone: 'info' });
           } else {
             state.phase = 'turn_start';
             state.stockPendingIds = [];
           }
         } else {
+          const res = resolvePendingStockNewsAndUpdatePrices();
+          issueStockNews();
+          state.stockStage = 'news';
           state.phase = 'turn_start';
           state.stockPendingIds = [];
-          const remRounds = STOCK_ROUND_INTERVAL - state.stockRoundsDone;
-          broadcastFX('toast', { msg: `📈 ${state.stockRoundsDone}바퀴 완료! 다음 주식 거래장까지 ${remRounds}바퀴 남았어요.`, tone: 'info' });
+          broadcastFX('sound', { sound: 'coin' });
+          broadcastFX('toast', { msg: `${res.text} / 다음 예고: ${state.stockNews}`, tone: 'info' });
         }
       } else {
         state.phase = 'turn_start';
         state.stockPendingIds = [];
       }
       window.Board3D?.focusFollow?.();
+      saveGameData(true);
       broadcastState();
     }
 
@@ -2709,7 +3141,7 @@
     /* --- 17. Bind Events --- */
     function bindAllEvents() {
       renderLobbyPickers();
-      if (SafeStorage.get(SAVE_KEY)) $('btn-restore-save')?.classList.remove('hidden');
+      const _rbBtn = $('btn-restore-save'); if (_rbBtn && readSavedPayload()) _rbBtn.textContent = '💾 이어하기 / 파일';
 
       $('btn-lobby-help')?.addEventListener('click', () => $('lobby-help-box').classList.toggle('hidden'));
       $('btn-create-room')?.addEventListener('click', () => { Sound.ensure(); createOnlineRoom(0); });
@@ -2717,12 +3149,47 @@
       $('btn-join-room')?.addEventListener('click', () => { Sound.ensure(); joinOnlineRoom($('input-room-code').value); });
       $('btn-retry-online-lobby')?.addEventListener('click', () => { Sound.ensure(); createOnlineRoom(0); });
       $('btn-retry-online-room')?.addEventListener('click', () => { Sound.ensure(); createOnlineRoom(0); });
-      $('btn-leave-room')?.addEventListener('click', () => { destroyPeer(); state.mode = 'lobby'; $('lobby-room').classList.add('hidden'); $('lobby-home').classList.remove('hidden'); });
-      $('btn-restore-save')?.addEventListener('click', () => {
-        try {
-          const d = JSON.parse(SafeStorage.get(SAVE_KEY));
-          if (d?.state) { state = d.state; state.isOnline = false; isHost = true; ensureStockState(); ensureHouseState(); stockManualOpen = false; stockAutoOpenedTick = -1; board = buildBoard(state.course); window.Board3D?.rebuildBoard?.(); startWatchdog(); renderAll(); showToast('저장된 게임을 불러왔어요!', 'success'); }
-        } catch {}
+      $('btn-leave-room')?.addEventListener('click', () => { destroyPeer(); claimedPeerIds.clear(); state.resumedFromSave = false; state.mode = 'lobby'; $('lobby-room').classList.add('hidden'); $('lobby-home').classList.remove('hidden'); });
+      $('btn-restore-save')?.addEventListener('click', () => { selectedSavePayload = null; refreshSaveModal(); $('save-modal')?.classList.remove('hidden'); });
+      $('btn-close-save')?.addEventListener('click', () => $('save-modal')?.classList.add('hidden'));
+      $('btn-save-load-local')?.addEventListener('click', () => { const d = getActiveSavePayload(); if (d) applyLoadedSave(d); });
+      $('btn-save-load-online')?.addEventListener('click', () => {
+        const d = getActiveSavePayload();
+        if (!d?.state) { showToast('이어할 저장 데이터가 없어요.', 'warn'); return; }
+        Sound.ensure();
+        $('save-modal')?.classList.add('hidden');
+        createOnlineRoom(0, d);
+      });
+      $('btn-save-export-json')?.addEventListener('click', () => {
+        const d = state.mode === 'playing' ? saveGameData(true) : getActiveSavePayload();
+        if (!d) { showToast('내보낼 저장 데이터가 없어요.', 'warn'); return; }
+        const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = `dream_life_3d_v8_save_${Date.now()}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('JSON 저장 파일을 내보냈어요!', 'success');
+      });
+      $('btn-save-import-json')?.addEventListener('click', () => $('input-import-save')?.click());
+      $('input-import-save')?.addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed?.state || !Array.isArray(parsed.state.players) || !parsed.state.players.length) throw new Error('invalid');
+            selectedSavePayload = parsed;
+            refreshSaveModal();
+            showToast('JSON 파일 읽기 완료! 로컬 또는 온라인 이어하기를 골라주세요.', 'success');
+          } catch {
+            showToast('올바른 드림 라이프 JSON 저장 파일이 아니에요.', 'warn');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file, 'utf-8');
       });
 
       $('btn-copy-code')?.addEventListener('click', () => state.roomCode && copyText(state.roomCode, `방 코드 ${state.roomCode}`));
@@ -2730,7 +3197,7 @@
       $('btn-copy-link')?.addEventListener('click', () => state.roomCode && copyText(`${location.origin}${location.pathname}?room=${state.roomCode}`, '초대 링크'));
 
       document.querySelectorAll('.course-btn').forEach(b => b.addEventListener('click', () => {
-        if (!isHost) return; state.course = b.dataset.course; board = buildBoard(state.course); window.Board3D?.rebuildBoard?.(); broadcastState();
+        if (!isHost || state.resumedFromSave) return; state.course = b.dataset.course; board = buildBoard(state.course); window.Board3D?.rebuildBoard?.(); broadcastState();
       }));
 
       const toggleAISpeed = () => { aiSpeedMult = aiSpeedMult === 1 ? 2 : 1; $('btn-ai-speed').textContent = `AI 속도: ${aiSpeedMult}x`; $('btn-hud-ai-speed').textContent = `🤖 ${aiSpeedMult}x`; };
@@ -2757,16 +3224,38 @@
         if (!isHost) return;
         if (state.players.length < 2) { showToast('최소 2명이 필요해요!', 'warn'); return; }
         Sound.ensure(); broadcastFX('sound', { sound: 'fanfare' });
-        state.mode = 'playing'; state.phase = 'turn_start'; state.turn = 1; state.turnIndex = 0; state.finishOrder = []; state.activeEvent = null; state.finaleData = null; state.finaleStep = 0; state.stocks = createInitialStocks(); state.stockNews = '장 개장 대기! 모두의 턴이 2바퀴 돌 때마다 주가 변동·거래가 열립니다.'; state.stockTick = 0; state.stockRoundsDone = 0; state.stockPendingIds = []; stockManualOpen = false; stockAutoOpenedTick = -1; $('stock-modal')?.classList.add('hidden');
+        if (state.resumedFromSave) {
+          state.players.forEach(p => {
+            if (!p.isAI && !claimedPeerIds.has(p.id)) {
+              p.isAI = true;
+              if (!p.aiTrait) p.aiTrait = AI_PERSONALITIES[0];
+              if (Array.isArray(state.stockPendingIds)) state.stockPendingIds = state.stockPendingIds.filter(pid => pid !== p.id);
+            }
+          });
+          let targetPhase = state.resumePrevPhase || 'turn_start';
+          if (targetPhase === 'stock_window' && !(state.stockPendingIds || []).length) targetPhase = 'turn_start';
+          if (targetPhase === 'tile_event' && !state.activeEvent) targetPhase = 'turn_start';
+          state.phase = targetPhase;
+          state.mode = 'playing';
+          state.resumedFromSave = false;
+          delete state.resumePrevPhase;
+          delete state.resumeSavedLen;
+          if (!Number.isInteger(state.turnIndex) || state.turnIndex < 0 || state.turnIndex >= state.players.length) state.turnIndex = 0;
+          stockManualOpen = false; stockAutoOpenedTick = -1; $('stock-modal')?.classList.add('hidden');
+          board = buildBoard(state.course || 'lifetime'); window.Board3D?.rebuildBoard?.(); window.Board3D?.setCamera?.('follow');
+          startWatchdog(); saveGameData(true); broadcastState();
+          return;
+        }
+        state.mode = 'playing'; state.phase = 'turn_start'; state.turn = 1; state.turnIndex = 0; state.finishOrder = []; state.activeEvent = null; state.finaleData = null; state.finaleStep = 0; resetStockState(state); stockManualOpen = false; stockAutoOpenedTick = -1; $('stock-modal')?.classList.add('hidden');
         board = buildBoard(state.course); window.Board3D?.rebuildBoard?.(); window.Board3D?.setCamera?.('follow');
-        startWatchdog(); broadcastState();
+        startWatchdog(); saveGameData(true); broadcastState();
       });
 
       document.querySelectorAll('.cam-btn').forEach(b => b.addEventListener('click', () => {
         document.querySelectorAll('.cam-btn').forEach(x => { const a = x === b; x.classList.toggle('btn-active-tab', a); x.classList.toggle('btn-white', !a); });
         window.Board3D?.setCamera?.(b.dataset.cam);
       }));
-      $('btn-hud-save')?.addEventListener('click', () => { SafeStorage.set(SAVE_KEY, JSON.stringify({ state, savedAt: Date.now() })); showToast('저장 완료!', 'success'); });
+      $('btn-hud-save')?.addEventListener('click', () => saveGameData(false));
       $('btn-toggle-bgm')?.addEventListener('click', () => $('btn-toggle-bgm').textContent = Sound.toggleBGM() ? '🎶' : '🎵');
       $('btn-toggle-sound')?.addEventListener('click', () => { Sound.muted = !Sound.muted; $('btn-toggle-sound').textContent = Sound.muted ? '🔇' : '🔊'; });
       $('btn-toggle-legend')?.addEventListener('click', () => $('legend-modal').classList.remove('hidden'));
@@ -2840,7 +3329,7 @@
       $('btn-play-again')?.addEventListener('click', () => {
         if (!isHost) return;
         state.players = state.players.map(p => createPlayer(p.id, p.nickname, p.romancePref, p.colorId, p.face, p.hat, p.isAI, p.aiTrait));
-        state.turn = 1; state.turnIndex = 0; state.finishOrder = []; state.activeEvent = null; state.finaleData = null; state.finaleStep = 0; state.stocks = createInitialStocks(); state.stockNews = '장 개장 대기! 모두의 턴이 2바퀴 돌 때마다 주가 변동·거래가 열립니다.'; state.stockTick = 0; state.stockRoundsDone = 0; state.stockPendingIds = []; stockManualOpen = false; stockAutoOpenedTick = -1; $('stock-modal')?.classList.add('hidden'); state.phase = 'turn_start';
+        state.turn = 1; state.turnIndex = 0; state.finishOrder = []; state.activeEvent = null; state.finaleData = null; state.finaleStep = 0; resetStockState(state); stockManualOpen = false; stockAutoOpenedTick = -1; $('stock-modal')?.classList.add('hidden'); state.phase = 'turn_start';
         $('house-modal')?.classList.add('hidden'); $('finale-modal').classList.add('hidden'); window.Board3D?.setCamera?.('follow'); broadcastState();
       });
       $('btn-back-lobby')?.addEventListener('click', () => {
@@ -2850,7 +3339,7 @@
 
       window.addEventListener('keydown', e => {
         if (state.mode !== 'playing') return;
-        if (!$('stock-modal').classList.contains('hidden') || !$('house-modal').classList.contains('hidden') || state.phase === 'stock_window') return;
+        if (!$('stock-modal').classList.contains('hidden') || !$('house-modal').classList.contains('hidden') || !$('save-modal').classList.contains('hidden') || state.phase === 'stock_window') return;
         if (e.code === 'Space') { e.preventDefault(); if (!$('roulette-modal').classList.contains('hidden')) spinRoulette(); else if (isMyTurn() && state.phase === 'turn_start') openRoulette(null); }
         else if (e.key === 'm' || e.key === 'M') window.Board3D?.setCamera?.('overview');
         else if (['1','2','3','4'].includes(e.key) && isMyTurn() && state.phase === 'turn_start' && currentPlayer()?.cards[+e.key-1]) openRoulette(+e.key-1);
@@ -2888,7 +3377,7 @@
       scene.background = new THREE.Color(0x7dd3fc);
       scene.fog = new THREE.FogExp2(0xbae6fd, 0.0014);
 
-      // Sharp depth buffer across 1,000-tile diorama
+      // Sharp depth buffer across 800-tile diorama
       const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 1.8, 1450);
       camera.position.set(0, 195, 285);
 
@@ -2957,7 +3446,7 @@
       scene.add(boardGroup); scene.add(carsGroup); scene.add(fxGroup);
       let beam = null, particles = [];
 
-      // Cached tile textures & shared geometries for silky 60fps with 1,000 InstancedMesh tiles
+      // Cached tile textures & shared geometries for silky 60fps with 800 InstancedMesh tiles
       const texCache = new Map();
       const cylGeoNormal = new THREE.CylinderGeometry(1.1, 1.15, 0.48, 18);
       const cylGeoBig = new THREE.CylinderGeometry(1.3, 1.35, 0.48, 18);
@@ -2995,7 +3484,7 @@
         const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vDir = new THREE.Vector3(), vMid = new THREE.Vector3();
         const tmpCol = new THREE.Color();
 
-        // 1. Instanced road segments (2 draw calls for ALL ~1,000+ roads!)
+        // 1. Instanced road segments (2 draw calls for ALL ~800+ roads!)
         const roadNorm = [], roadGam = [];
         board.nodes.forEach(n => {
           n.next.forEach(nid => {
